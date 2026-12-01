@@ -8,7 +8,6 @@ const USER = (process.env.LETTERBOXD_USER || 'rqph_').toLowerCase();
 const KEY = process.env.TMDB_KEY;
 const OUT = 'data/watchlist.json';
 const CSV = 'data/watchlist.csv'; // secours : export Letterboxd déposé à la main
-if (!KEY) { console.error('TMDB_KEY manquant (secret du dépôt)'); process.exit(1); }
 
 const UA = { 'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36', 'accept-language': 'en-US,en;q=0.9', accept: 'text/html,application/xhtml+xml' };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -117,6 +116,7 @@ try {
   });
 }
 console.log(`${list.length} films (source : ${source})`);
+if (!KEY) { console.error('TMDB_KEY manquant (secret du dépôt) : watchlist lue, dispos non vérifiées'); process.exit(1); }
 
 const films = [];
 let i = 0;
