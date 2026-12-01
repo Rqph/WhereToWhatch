@@ -2,85 +2,168 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ma watchlist en streaming</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0a09">
+<title>Ce soir, on regarde quoi ?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://image.tmdb.org">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: un programme de cinéma de quartier, chaleureux et net
-   IDEA: le bandeau d'un cinéma — affiches alignées, séances par salle (= plateforme)
-   PICTURE: la grille d'affiches elle-même
-   COLOUR/TYPE: velours bordeaux profond, ivoire, accent ambre écran ; Fraunces + Inter
-   LAYOUT: réglages repliables en haut, puce par plateforme, grille d'affiches */
-:root{color-scheme:light dark;--bg:light-dark(#faf6ef,#160b0e);--card:light-dark(#fff,#24141a);--ink:light-dark(#1d1215,#f4ece2);--mut:light-dark(#6f5f62,#b6a5a3);--acc:#c8102e;--amb:#f2b134;--line:light-dark(#e7ddd2,#3a2429)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: une salle de quartier un soir de séance — chaleureux, nocturne, précis
+   IDEA: le fronton lumineux du cinéma + le mur d'affiches du hall
+   PICTURE: un éventail d'affiches tirées de la watchlist, sous l'enseigne
+   COLOUR/TYPE: nuit chaude, ivoire d'écran, ambre des ampoules ; Big Shoulders + Inter
+   LAYOUT: enseigne + chiffre clé, barre de filtres collante, étagères qui défilent */
+:root{color-scheme:dark;--bg:#0d0a09;--bg2:#17110f;--card:#1d1613;--line:#2e2420;--ink:#f4ecdf;--mut:#a8988a;--amb:#ffb23f;--red:#c4162f;--safe-t:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-header{background:#3d0a14;color:#f7eadb;padding:clamp(24px,4vw,48px) max(5vw,16px) 20px}
-h1{font:600 clamp(30px,5vw,48px)/1.05 Fraunces,Georgia,serif;margin:0 0 8px;text-wrap:balance}
-header p{margin:0;color:#e2c9b8;max-width:62ch}
-.band{padding:20px max(5vw,16px)}
-details.cfg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px}
-details.cfg summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
-label.f{display:grid;gap:4px;flex:1 1 280px;font-size:14px;color:var(--mut)}
-input[type=text],input[type=password],input[type=search],select{font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
-input[type=file]{font-size:15px}
-button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--acc);color:#fff;cursor:pointer}
-button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-button:disabled{opacity:.5;cursor:default}
-:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
-.help{font-size:14px;color:var(--mut)}.help a{color:inherit}
-.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:0;background:var(--amb);transition:width .2s}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:500;padding:0 14px}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip b{font-weight:600;margin-left:6px;opacity:.7}
-.tools{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;margin:14px 0}
-.stat{font-size:14px;color:var(--mut);margin:6px 0 0}
-h2{font:600 24px/1.1 Fraunces,Georgia,serif;margin:26px 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
-.film{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-.poster{aspect-ratio:2/3;background:linear-gradient(160deg,#5a1220,#1d0a0e);display:grid;place-items:center;color:#f2d9c4;font:600 15px Fraunces,serif;text-align:center;padding:10px}
-.poster img{width:100%;height:100%;object-fit:cover;display:block}
-.meta{padding:10px 10px 12px;display:grid;gap:6px;flex:1}
-.t{font-weight:600;line-height:1.25}.y{color:var(--mut);font-size:13px}
-.svc{display:flex;flex-wrap:wrap;gap:4px}
-.svc span{font-size:12px;background:light-dark(#f6e7c8,#3b2a12);color:light-dark(#5b3b00,#f6d48d);padding:2px 7px;border-radius:6px;white-space:nowrap}
-.svc span.free{background:light-dark(#dcefe1,#16301f);color:light-dark(#1d5a2e,#9fdcb0)}
-.links{display:flex;gap:10px;font-size:13px;margin-top:auto}.links a{color:var(--acc)}
-.empty{padding:30px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:14px}
-footer{font-size:13px;color:var(--mut);padding:20px max(5vw,16px) 40px}
-@media(max-width:600px){.tools{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
-@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+button,select,input{font:inherit;color:inherit}
+a{color:var(--amb)}
+:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+
+/* Enseigne */
+.hero{position:relative;padding:calc(var(--safe-t) + 28px) max(5vw,18px) 0;background:radial-gradient(120% 80% at 50% 0%,#3a1710 0%,#1a0e0b 45%,var(--bg) 80%);overflow:hidden}
+.bulbs{height:10px;margin:0 auto 18px;max-width:1240px;background:radial-gradient(circle,var(--amb) 0 2.6px,transparent 3.2px) 0 50%/16px 10px repeat-x;filter:drop-shadow(0 0 5px #ffb23faa);animation:blink 2.4s steps(2) infinite}
+@keyframes blink{50%{opacity:.75}}
+.wrap{max-width:1240px;margin:0 auto}
+.kicker{font-size:14px;color:var(--mut);margin:0 0 6px}
+.kicker a{color:var(--ink);text-decoration:none;border-bottom:1px solid #ffffff40}
+h1{font:900 clamp(44px,11vw,96px)/.9 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:0;color:#fff4e0;text-shadow:0 0 24px #ff9a2a55}
+h1 em{font-style:normal;color:var(--amb)}
+.stats{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 26px;margin:18px 0 0}
+.big{font:900 clamp(56px,14vw,104px)/.85 "Big Shoulders Display",sans-serif;color:var(--amb)}
+.stats p{margin:0 0 6px;color:var(--mut);max-width:19ch;font-size:15px;line-height:1.35}
+.stats p b{color:var(--ink);font-weight:600}
+.lucky{margin-left:auto;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--amb);color:#1a0f05;font-weight:700;cursor:pointer;box-shadow:0 8px 30px #ffb23f40}
+.lucky svg{width:20px;height:20px}
+.lucky:active{transform:scale(.97)}
+.fan{position:relative;height:clamp(170px,38vw,300px);margin:26px auto -18px;max-width:900px}
+.fan img,.fan i{position:absolute;bottom:0;left:50%;width:clamp(96px,22vw,180px);aspect-ratio:2/3;border-radius:8px;object-fit:cover;box-shadow:0 18px 40px #000c;background:var(--card);transform-origin:50% 120%}
+.fan::after{content:"";position:absolute;inset:auto -10% -2px;height:45%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+
+/* Filtres collants */
+.bar{position:sticky;top:0;z-index:5;background:#0d0a09e8;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:calc(var(--safe-t) + 10px) max(5vw,18px) 10px}
+.tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.field{position:relative}
+.field svg{position:absolute;left:12px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--mut);pointer-events:none}
+input[type=search],select{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);padding:0 12px;font-size:16px}
+input[type=search]{padding-left:38px}
+select{appearance:none;padding-right:34px;background:var(--bg2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23a8988a'%3E%3Cpath d='M5 7l5 6 5-6z'/%3E%3C/svg%3E") no-repeat right 10px center/16px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:10px calc(-1*max(5vw,18px)) 0;padding:0 max(5vw,18px) 2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--c,#888);box-shadow:0 0 0 2px #00000060}
+.chip b{font-weight:600;color:var(--mut);font-size:13px}
+.chip[aria-pressed=true]{background:var(--ink);color:#120c0a;border-color:var(--ink)}
+.chip[aria-pressed=true] b{color:#5a4a40}
+.opts{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;margin-top:8px;font-size:13px;color:var(--mut)}
+.opts label{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:28px;cursor:pointer}
+.opts input{accent-color:var(--amb);width:16px;height:16px}
+
+/* Contenu */
+main{padding:8px max(5vw,18px) 40px;max-width:calc(1240px + 10vw);margin:0 auto}
+.summary{color:var(--mut);font-size:14px;margin:14px 0 4px}
+section.shelf{margin-top:26px}
+.sh{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}
+.sh h2{display:flex;align-items:center;gap:10px;font:700 26px/1 "Big Shoulders Display",sans-serif;letter-spacing:.02em;margin:0;text-transform:uppercase}
+.sh h2 i{width:10px;height:10px;border-radius:50%;background:var(--c,#888)}
+.sh span{color:var(--mut);font-size:14px}
+.sh button{margin-left:auto;background:none;border:0;color:var(--amb);font-weight:600;font-size:14px;cursor:pointer;min-height:36px}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(118px,30vw,168px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*max(5vw,18px));padding:0 max(5vw,18px) 6px;scroll-padding:0 max(5vw,18px)}
+.row::-webkit-scrollbar{display:none}
+.row>*{scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:18px 14px;margin-top:14px}
+.film{display:block;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer}
+.poster{position:relative;aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#3b1a12,#140d0b);box-shadow:0 10px 24px #0008;transition:transform .25s}
+.poster img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;display:block}
+.poster .ph{position:absolute;inset:0;display:grid;place-items:center;padding:10px;text-align:center;font:700 18px/1.1 "Big Shoulders Display",sans-serif;color:#f2d9c4}
+.poster .dots{position:absolute;z-index:2;left:6px;bottom:6px;display:flex;gap:4px;padding:4px 6px;border-radius:999px;background:#0009;backdrop-filter:blur(6px)}
+.poster .dots i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.film:hover .poster{transform:translateY(-3px)}
+.ft{margin-top:8px;font-weight:600;font-size:14px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fy{font-size:13px;color:var(--mut)}
+.none .poster{filter:grayscale(1) brightness(.6)}
+.empty{margin-top:30px;padding:40px 20px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:16px}
+.loading{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px;margin-top:20px}
+.loading i{aspect-ratio:2/3;border-radius:10px;background:linear-gradient(100deg,var(--bg2) 30%,#241b17 50%,var(--bg2) 70%) 0/300% 100%;animation:sh 1.4s linear infinite}
+@keyframes sh{to{background-position:-300% 0}}
+
+/* Fiche */
+dialog{border:0;padding:0;margin:auto auto 0;width:min(560px,100%);max-width:100%;max-height:92vh;border-radius:22px 22px 0 0;background:var(--bg2);color:var(--ink);overflow:auto}
+@media(min-width:700px){dialog{margin:auto;border-radius:22px}}
+dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}
+dialog[open]{animation:up .28s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet{position:relative;padding:0 0 calc(22px + env(safe-area-inset-bottom,0px))}
+.bd{height:150px;background:center/cover;mask-image:linear-gradient(#000 30%,transparent);-webkit-mask-image:linear-gradient(#000 30%,transparent);opacity:.55}
+.close{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.sb{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:0 20px;margin-top:-90px;position:relative}
+.sb img,.sb .ph2{width:110px;aspect-ratio:2/3;border-radius:10px;object-fit:cover;box-shadow:0 14px 30px #000b;background:var(--card)}
+.sb h3{font:700 30px/1 "Big Shoulders Display",sans-serif;text-transform:uppercase;margin:58px 0 4px}
+.sb p{margin:0;color:var(--mut);font-size:14px}
+.where{padding:18px 20px 0}
+.where h4{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--mut)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600}
+.pill i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.pill small{font-weight:500;color:#8fd6a6}
+.acts{display:flex;gap:10px;padding:20px 20px 0;flex-wrap:wrap}
+.acts a,.acts button{flex:1 1 140px;display:inline-flex;justify-content:center;text-align:center;padding:0 14px;line-height:1.2;align-items:center;min-height:46px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.acts a.pri{background:var(--amb);color:#1a0f05;border-color:var(--amb)}
+footer{padding:10px max(5vw,18px) calc(30px + env(safe-area-inset-bottom,0px));font-size:12px;color:#7a6c62;max-width:1240px;margin:0 auto}
+@media(max-width:600px){.lucky{margin-left:0;width:100%;justify-content:center}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}.ft{font-size:13px}}
+@media(max-width:380px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-  <h1>Ma watchlist, ce soir en streaming</h1>
-  <p>Les films de la watchlist Letterboxd disponibles en France sur les plateformes légales (abonnement ou gratuit), triables par service.</p>
+<header class="hero">
+  <div class="bulbs" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="kicker" id="kicker">Watchlist Letterboxd · streaming légal en France</p>
+    <h1>Ce soir,<br>on regarde <em>quoi&nbsp;?</em></h1>
+    <div class="stats">
+      <div class="big" id="big">…</div>
+      <p id="statTxt">Chargement de la watchlist…</p>
+      <button class="lucky" id="lucky" type="button" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"/></svg>
+        Choisis pour moi
+      </button>
+    </div>
+    <div class="fan" id="fan" aria-hidden="true"></div>
+  </div>
 </header>
 
-<section class="band" id="status-band"><p class="stat" id="status" aria-live="polite">Chargement…</p></section>
-
-<section class="band" id="results" hidden>
-  <div class="chips" id="chips" role="group" aria-label="Plateformes"></div>
+<div class="bar">
   <div class="tools">
-    <input type="search" id="q" placeholder="Rechercher un titre">
-    <select id="sort" aria-label="Trier">
-      <option value="svc">Grouper par plateforme</option>
-      <option value="title">Titre (A→Z)</option>
-      <option value="year">Année (récent d'abord)</option>
-      <option value="added">Ajout à la watchlist (récent)</option>
-      <option value="count">Nombre de plateformes</option>
+    <label class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="q" placeholder="Un titre…" aria-label="Rechercher un titre"></label>
+    <select id="sort" aria-label="Affichage">
+      <option value="svc">Par plateforme</option>
+      <option value="added">Ajout récent</option>
+      <option value="title">A → Z</option>
+      <option value="year">Plus récents</option>
+      <option value="count">Le plus dispo</option>
     </select>
   </div>
-  <label class="help"><input type="checkbox" id="showNone"> Afficher aussi les films non disponibles</label>
-  <p class="stat" id="summary"></p>
-  <div id="list"></div>
-</section>
+  <div class="chips" id="chips" role="group" aria-label="Plateformes"></div>
+  <div class="opts">
+    <label><input type="checkbox" id="channels" checked> Chaînes Prime / Apple TV</label>
+    <label><input type="checkbox" id="free"> Gratuit seulement</label>
+    <label><input type="checkbox" id="showNone"> Films non dispo</label>
+  </div>
+</div>
 
-<footer>Données de disponibilité : JustWatch via l'API TMDB (région France). Ce produit utilise l'API TMDB mais n'est ni approuvé ni certifié par TMDB.</footer>
+<main>
+  <p class="summary" id="summary" aria-live="polite"></p>
+  <div id="list"><div class="loading"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+</main>
+
+<dialog id="sheet" aria-label="Fiche du film"></dialog>
+
+<footer>Disponibilités : JustWatch via l'API TMDB, région France, mises à jour chaque nuit. Ce produit utilise l'API TMDB mais n'est ni approuvé ni certifié par TMDB.</footer>
 
 <script src="app.js"></script>
 </body>
