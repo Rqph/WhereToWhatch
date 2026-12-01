@@ -1,7 +1,7 @@
 // Récupère la watchlist Letterboxd publique, trouve les dispos streaming en France via TMDB
 // (données JustWatch) et écrit data/watchlist.json pour la page.
 // Usage : TMDB_KEY=... LETTERBOXD_USER=rqph_ node scripts/update.mjs
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 
 const USER = (process.env.LETTERBOXD_USER || 'rqph_').toLowerCase();
@@ -144,5 +144,6 @@ const order = new Map(list.map((f, k) => [f.slug || f.uri || f.name, k]));
 films.sort((a, b) => order.get(a.slug || a.uri || a.name) - order.get(b.slug || b.uri || b.name));
 films.forEach((f, k) => { if (!f.added) f.rank = k; });
 
+await mkdir('data', { recursive: true });
 await writeFile(OUT, JSON.stringify({ user: USER, source, updated: new Date().toISOString(), films }, null, 1));
 console.log(`${films.filter(f => f.svc.length).length} / ${films.length} dispo en streaming en France`);
