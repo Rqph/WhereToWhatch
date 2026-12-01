@@ -1,0 +1,37 @@
+name: Mise à jour des dispos
+
+on:
+  schedule:
+    - cron: '17 4 * * *' # chaque nuit vers 5h-6h (heure de Paris)
+  workflow_dispatch: # bouton « Run workflow » dans l'onglet Actions
+  push:
+    branches: [main]
+    paths: ['scripts/**', 'data/watchlist.csv', '.github/workflows/update.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Récupérer la watchlist et les dispos
+        env:
+          TMDB_KEY: ${{ secrets.TMDB_KEY }}
+          LETTERBOXD_USER: rqph_
+        run: node scripts/update.mjs
+      - name: Enregistrer les données
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/watchlist.json
+          git diff --cached --quiet || git commit -m "Mise à jour des dispos"
+          git push

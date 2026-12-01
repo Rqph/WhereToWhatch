@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ma watchlist en streaming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un programme de cinéma de quartier, chaleureux et net
+   IDEA: le bandeau d'un cinéma — affiches alignées, séances par salle (= plateforme)
+   PICTURE: la grille d'affiches elle-même
+   COLOUR/TYPE: velours bordeaux profond, ivoire, accent ambre écran ; Fraunces + Inter
+   LAYOUT: réglages repliables en haut, puce par plateforme, grille d'affiches */
+:root{color-scheme:light dark;--bg:light-dark(#faf6ef,#160b0e);--card:light-dark(#fff,#24141a);--ink:light-dark(#1d1215,#f4ece2);--mut:light-dark(#6f5f62,#b6a5a3);--acc:#c8102e;--amb:#f2b134;--line:light-dark(#e7ddd2,#3a2429)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:#3d0a14;color:#f7eadb;padding:clamp(24px,4vw,48px) max(5vw,16px) 20px}
+h1{font:600 clamp(30px,5vw,48px)/1.05 Fraunces,Georgia,serif;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:#e2c9b8;max-width:62ch}
+.band{padding:20px max(5vw,16px)}
+details.cfg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+details.cfg summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+label.f{display:grid;gap:4px;flex:1 1 280px;font-size:14px;color:var(--mut)}
+input[type=text],input[type=password],input[type=search],select{font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+input[type=file]{font-size:15px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.help{font-size:14px;color:var(--mut)}.help a{color:inherit}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:0;background:var(--amb);transition:width .2s}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:500;padding:0 14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip b{font-weight:600;margin-left:6px;opacity:.7}
+.tools{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;margin:14px 0}
+.stat{font-size:14px;color:var(--mut);margin:6px 0 0}
+h2{font:600 24px/1.1 Fraunces,Georgia,serif;margin:26px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.film{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.poster{aspect-ratio:2/3;background:linear-gradient(160deg,#5a1220,#1d0a0e);display:grid;place-items:center;color:#f2d9c4;font:600 15px Fraunces,serif;text-align:center;padding:10px}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.meta{padding:10px 10px 12px;display:grid;gap:6px;flex:1}
+.t{font-weight:600;line-height:1.25}.y{color:var(--mut);font-size:13px}
+.svc{display:flex;flex-wrap:wrap;gap:4px}
+.svc span{font-size:12px;background:light-dark(#f6e7c8,#3b2a12);color:light-dark(#5b3b00,#f6d48d);padding:2px 7px;border-radius:6px;white-space:nowrap}
+.svc span.free{background:light-dark(#dcefe1,#16301f);color:light-dark(#1d5a2e,#9fdcb0)}
+.links{display:flex;gap:10px;font-size:13px;margin-top:auto}.links a{color:var(--acc)}
+.empty{padding:30px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:14px}
+footer{font-size:13px;color:var(--mut);padding:20px max(5vw,16px) 40px}
+@media(max-width:600px){.tools{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Ma watchlist, ce soir en streaming</h1>
+  <p>Les films de la watchlist Letterboxd disponibles en France sur les plateformes légales (abonnement ou gratuit), triables par service.</p>
+</header>
+
+<section class="band" id="status-band"><p class="stat" id="status" aria-live="polite">Chargement…</p></section>
+
+<section class="band" id="results" hidden>
+  <div class="chips" id="chips" role="group" aria-label="Plateformes"></div>
+  <div class="tools">
+    <input type="search" id="q" placeholder="Rechercher un titre">
+    <select id="sort" aria-label="Trier">
+      <option value="svc">Grouper par plateforme</option>
+      <option value="title">Titre (A→Z)</option>
+      <option value="year">Année (récent d'abord)</option>
+      <option value="added">Ajout à la watchlist (récent)</option>
+      <option value="count">Nombre de plateformes</option>
+    </select>
+  </div>
+  <label class="help"><input type="checkbox" id="showNone"> Afficher aussi les films non disponibles</label>
+  <p class="stat" id="summary"></p>
+  <div id="list"></div>
+</section>
+
+<footer>Données de disponibilité : JustWatch via l'API TMDB (région France). Ce produit utilise l'API TMDB mais n'est ni approuvé ni certifié par TMDB.</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
