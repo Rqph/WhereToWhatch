@@ -115,7 +115,7 @@ try {
     return { slug: '', name: r.Name, year: r.Year, added: r.Date, uri };
   });
 }
-console.log(`${list.length} films (source : ${source}) ex. :`, JSON.stringify(list.slice(0, 3)));
+console.log(`${list.length} films (source : ${source}) ex. :`, list.slice(0, 3).map(f => f.name).join(", "));
 if (!KEY) { console.error('TMDB_KEY manquant (secret du dépôt) : watchlist lue, dispos non vérifiées'); process.exit(1); }
 
 const films = [];
