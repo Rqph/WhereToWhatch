@@ -1,0 +1,63 @@
+name: Déployer l'API (Cloudflare)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['worker/**', '.github/workflows/deploy-api.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-api
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      TMDB_KEY: ${{ secrets.TMDB_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Vérifier les secrets
+        run: |
+          missing=""
+          [ -z "$CLOUDFLARE_API_TOKEN" ] && missing="$missing CLOUDFLARE_API_TOKEN"
+          [ -z "$CLOUDFLARE_ACCOUNT_ID" ] && missing="$missing CLOUDFLARE_ACCOUNT_ID"
+          [ -z "$TMDB_KEY" ] && missing="$missing TMDB_KEY"
+          if [ -n "$missing" ]; then echo "::error::Secrets manquants :$missing"; exit 1; fi
+
+      - name: Déployer le Worker
+        working-directory: worker
+        run: |
+          npx --yes wrangler@4 deploy 2>&1 | tee ../deploy.log
+          echo "$TMDB_KEY" | npx --yes wrangler@4 secret put TMDB_KEY
+
+      - name: Enregistrer l'adresse de l'API
+        run: |
+          API=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1)
+          if [ -z "$API" ]; then echo "::error::Adresse workers.dev introuvable dans la sortie de wrangler"; exit 1; fi
+          echo "API=$API" >> "$GITHUB_ENV"
+          printf '{ "api": "%s" }\n' "$API" > config.json
+          cat config.json
+
+      - name: Tester l'API
+        run: |
+          sleep 8
+          echo "--- watchlist"; curl -s "$API/api/watchlist?user=rqph_&page=1" | head -c 600; echo
+          echo "--- film"; curl -s "$API/api/film?slug=drive-my-car" | head -c 600; echo
+
+      - name: Publier la configuration
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add config.json
+          git diff --cached --quiet || git commit -m "Adresse de l'API"
+          git pull --rebase -q && git push

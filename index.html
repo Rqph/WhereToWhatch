@@ -43,6 +43,19 @@ h1 em{font-style:normal;color:var(--amb)}
 .fan img,.fan i{position:absolute;bottom:0;left:50%;width:clamp(96px,22vw,180px);aspect-ratio:2/3;border-radius:8px;object-fit:cover;box-shadow:0 18px 40px #000c;background:var(--card);transform-origin:50% 120%}
 .fan::after{content:"";position:absolute;inset:auto -10% -2px;height:45%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
 
+.who{margin:0 0 22px;max-width:520px}
+.who label{display:block;font-size:13px;color:var(--mut);margin-bottom:6px}
+.who div{display:flex;align-items:center;background:#ffffff0d;border:1px solid #ffffff1f;border-radius:14px;padding:4px 4px 4px 14px}
+.who div:focus-within{border-color:var(--amb)}
+.who span{color:var(--mut);font-size:15px;white-space:nowrap}
+.who input{flex:1;min-width:0;border:0;background:none;font-size:16px;font-weight:600;padding:10px 4px;outline:none;color:var(--ink)}
+.who button{min-height:42px;padding:0 18px;border:0;border-radius:10px;background:var(--ink);color:#120c0a;font-weight:700;cursor:pointer}
+.who button:disabled{opacity:.5}
+.prog{height:6px;border-radius:9px;background:#ffffff14;overflow:hidden;margin-top:18px;max-width:520px}
+.prog i{display:block;height:100%;width:0;background:var(--amb);transition:width .3s}
+.err{color:#ff8a7a}
+@media(max-width:380px){.who span{display:none}}
+
 /* Filtres collants */
 .bar{position:sticky;top:0;z-index:5;background:#0d0a09e8;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:calc(var(--safe-t) + 10px) max(5vw,18px) 10px}
 .tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
@@ -122,6 +135,11 @@ footer{padding:10px max(5vw,18px) calc(30px + env(safe-area-inset-bottom,0px));f
 <header class="hero">
   <div class="bulbs" aria-hidden="true"></div>
   <div class="wrap">
+    <form class="who" id="who" autocomplete="off">
+      <label for="user">Pseudo Letterboxd</label>
+      <div><span>letterboxd.com/</span><input id="user" name="user" placeholder="ton_pseudo" autocapitalize="none" spellcheck="false" enterkeyhint="go" required>
+      <button type="submit" id="goBtn">Voir</button></div>
+    </form>
     <p class="kicker" id="kicker">Watchlist Letterboxd · streaming légal en France</p>
     <h1>Ce soir,<br>on regarde <em>quoi&nbsp;?</em></h1>
     <div class="stats">
@@ -132,6 +150,7 @@ footer{padding:10px max(5vw,18px) calc(30px + env(safe-area-inset-bottom,0px));f
         Choisis pour moi
       </button>
     </div>
+    <div class="prog" id="prog" hidden><i id="progBar"></i></div>
     <div class="fan" id="fan" aria-hidden="true"></div>
   </div>
 </header>

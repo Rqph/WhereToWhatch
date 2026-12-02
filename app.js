@@ -16,21 +16,97 @@ const save = () => store.set('wtw', { sort: $('sort').value, channels: $('channe
 // Plateformes d'un film selon les options
 const svcOf = f => f.svc.filter(s => ($('channels').checked || !/\(via /.test(s.n)) && (!$('free').checked || s.free));
 
-fetch('data/watchlist.json', { cache: 'no-cache' })
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(d => {
-    films = (d.films || []).map((f, i) => ({ ...f, key: i }));
-    films.forEach(f => byId.set(String(f.key), f));
-    const when = new Date(d.updated).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
-    $('kicker').innerHTML = `Watchlist de <a href="https://letterboxd.com/${esc(d.user)}/watchlist/">${esc(d.user)}</a> · à jour du ${esc(when)}`;
-    $('lucky').disabled = false;
-    fan(); render();
-  })
-  .catch(() => {
-    $('big').textContent = '—';
-    $('statTxt').textContent = "Pas encore de données : la première mise à jour n'a pas tourné.";
-    $('list').innerHTML = '';
-  });
+// --- Chargement d'une watchlist
+const DAY = 864e5;
+let API = '', loading = 0;
+
+function show(user, d) {
+  films = (d.films || []).map((f, i) => ({ ...f, key: i, rank: f.rank ?? i }));
+  byId = new Map(films.map(f => [String(f.key), f]));
+  const when = new Date(d.updated).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+  $('kicker').innerHTML = `Watchlist de <a href="https://letterboxd.com/${esc(user)}/watchlist/">${esc(user)}</a> · à jour du ${esc(when)}${API ? ' · <a href="#" id="reload">actualiser</a>' : ''}`;
+  $('lucky').disabled = !films.length;
+  fan(); render();
+}
+function progress(txt, frac) {
+  $('statTxt').innerHTML = txt;
+  $('prog').hidden = frac == null; $('progBar').style.width = Math.round((frac || 0) * 100) + '%';
+}
+function fail(msg) {
+  $('big').textContent = '—'; progress(`<span class="err">${esc(msg)}</span>`);
+  $('list').innerHTML = ''; $('goBtn').disabled = false;
+}
+async function getJSON(url) {
+  const r = await fetch(url);
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || 'Erreur ' + r.status);
+  return d;
+}
+async function pool(items, n, fn) {
+  let i = 0;
+  await Promise.all(Array.from({ length: n }, async () => { while (i < items.length) { const k = i++; await fn(items[k], k); } }));
+}
+
+async function load(user, force) {
+  user = user.trim().toLowerCase().replace(/^@/, '').replace(/^.*letterboxd\.com\//, '').split('/')[0];
+  if (!user) return;
+  $('user').value = user; store.set('wtw_user', user);
+  const run = ++loading;
+  const cached = store.get('wtw_u_' + user);
+  if (cached && !force && Date.now() - Date.parse(cached.updated) < DAY) return show(user, cached);
+
+  if (!force) { // watchlist régénérée chaque nuit par GitHub : affichage immédiat
+    try { const d = await getJSON('data/watchlist.json'); if (d.user === user) return show(user, d); } catch (e) {}
+  }
+  if (!API) return fail("Ce pseudo n'est pas encore disponible : l'API n'est pas branchée.");
+  $('goBtn').disabled = true; $('big').textContent = '…';
+  $('list').innerHTML = '<div class="loading"><i></i><i></i><i></i><i></i><i></i><i></i></div>';
+  try {
+    progress('Lecture de la watchlist…', 0.02);
+    const first = await getJSON(`${API}/api/watchlist?user=${encodeURIComponent(user)}&page=1`);
+    const pages = [first];
+    const rest = Array.from({ length: first.lastPage - 1 }, (_, k) => k + 2);
+    let got = 1;
+    await pool(rest, 4, async p => {
+      pages[p - 1] = await getJSON(`${API}/api/watchlist?user=${encodeURIComponent(user)}&page=${p}`);
+      if (run === loading) progress(`Lecture de la watchlist… page ${++got} / ${first.lastPage}`, 0.1 * got / first.lastPage);
+    });
+    const list = pages.flatMap(p => p.films);
+    if (!list.length) throw new Error('Watchlist vide ou privée');
+
+    // Les dispos déjà connues sur cet appareil servent de cache (12 h)
+    const fc = store.get('wtw_films') || {};
+    const out = new Array(list.length);
+    let done = 0, last = 0;
+    await pool(list, 6, async (f, k) => {
+      const c = fc[f.slug];
+      let d = c && Date.now() - c.t < DAY / 2 && !force ? c.d : null;
+      if (!d) {
+        try { d = await getJSON(`${API}/api/film?slug=${encodeURIComponent(f.slug)}`); fc[f.slug] = { t: Date.now(), d }; }
+        catch (e) { d = { found: false, svc: [], err: true }; }
+      }
+      out[k] = { ...f, ...d, name: f.name, year: f.year || d.year, uri: `https://letterboxd.com/film/${f.slug}/`, rank: k };
+      done++;
+      if (run !== loading) return;
+      progress(`Recherche des plateformes… ${done} / ${list.length} films`, 0.1 + 0.9 * done / list.length);
+      if (Date.now() - last > 1200) { last = Date.now(); films = out.filter(Boolean).map((x, i) => ({ ...x, key: i })); byId = new Map(films.map(x => [String(x.key), x])); render(); }
+    });
+    if (run !== loading) return;
+    store.set('wtw_films', fc);
+    const data = { user, updated: new Date().toISOString(), films: out };
+    store.set('wtw_u_' + user, data);
+    $('prog').hidden = true; $('goBtn').disabled = false;
+    show(user, data);
+  } catch (e) {
+    if (run === loading) fail(e.message);
+  }
+}
+
+$('who').addEventListener('submit', e => { e.preventDefault(); load($('user').value); });
+document.addEventListener('click', e => { if (e.target.id === 'reload') { e.preventDefault(); load($('user').value, true); } });
+
+fetch('config.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
+  .then(c => { API = (c.api || '').replace(/\/$/, ''); load(store.get('wtw_user') || 'rqph_'); });
 
 function fan() {
   const pool = films.filter(f => f.poster && f.svc.length);
@@ -66,7 +142,7 @@ function render() {
   for (const s of [...selected]) if (!counts.has(s)) selected.delete(s);
   const avail = films.filter(f => svcOf(f).length).length;
   $('big').textContent = avail;
-  $('statTxt').innerHTML = `films de ta watchlist à voir <b>ce soir</b>, sur ${films.length} au total`;
+  if ($('prog').hidden) $('statTxt').innerHTML = `films de la watchlist à voir <b>ce soir</b>, sur ${films.length} au total`;
 
   $('chips').innerHTML = `<button class="chip" data-s="" aria-pressed="${!selected.size}" type="button">Toutes <b>${avail}</b></button>` +
     svcs.map(([n, c]) => `<button class="chip" data-s="${esc(n)}" aria-pressed="${selected.has(n)}" type="button" style="--c:${color(n)}"><i></i>${esc(n)} <b>${c}</b></button>`).join('');
