@@ -1,0 +1,20 @@
+name: debug
+on:
+  push:
+    paths: ['.github/workflows/debug.yml']
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+          curl -s -A "$UA" https://letterboxd.com/rqph_/lists/ > l.html; wc -c l.html
+          grep -oE '<(article|section|div)[^>]*class="[^"]*list[^"]*"[^>]*>' l.html | sort | uniq -c | head -20
+          grep -oE '<h2[^>]*>.{0,300}' l.html | head -5
+          grep -oE '.{0,200}films?</.{0,100}' l.html | head -5
+          grep -oE 'href="/rqph_/lists/page/[0-9]+/"' l.html | sort -u
+          L=$(grep -oE 'href="/rqph_/list/[^/"]+/"' l.html | head -1 | cut -d/ -f4); echo "LIST=$L"
+          curl -s -A "$UA" "https://letterboxd.com/rqph_/list/$L/" > x.html; wc -c x.html
+          grep -oE 'data-(item|film)-slug="[^"]+"' x.html | head -3; grep -c 'data-item-slug\|data-film-slug' x.html
+          grep -oE 'href="/rqph_/list/[^"]*page/[0-9]+/"' x.html | sort -u | head
+          grep -oE '<h1[^>]*>.{0,200}' x.html | head -2
