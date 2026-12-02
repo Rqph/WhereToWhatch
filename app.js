@@ -128,15 +128,24 @@ $('tabLists').onclick = async () => {
   if (!listsCache || listsCache.user !== user) {
     $('lists').innerHTML = '<p>Chargement des listes…</p>';
     try {
-      const first = await getJSON(`${API}/api/lists?user=${encodeURIComponent(user)}&page=1`);
-      const pages = [first];
-      await pool(Array.from({ length: first.lastPage - 1 }, (_, k) => k + 2), 3, async p => { pages[p - 1] = await getJSON(`${API}/api/lists?user=${encodeURIComponent(user)}&page=${p}`); });
-      listsCache = { user, lists: pages.flatMap(p => p.lists) };
+      const d = await getJSON(`${API}/api/lists?user=${encodeURIComponent(user)}`);
+      listsCache = { user, lists: d.lists, more: d.more, total: d.total };
     } catch (e) { $('lists').innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
   }
   const L = listsCache.lists;
-  $('lists').innerHTML = L.length ? `<ul>${L.map(l => `<li><button type="button" data-list="${esc(l.slug)}" data-name="${esc(l.name)}" aria-current="${l.slug === src.list}"><b>${esc(l.name)}</b><span>${l.count != null ? l.count.toLocaleString('fr-FR') + ' films' : ''}</span></button></li>`).join('')}</ul>` : '<p>Aucune liste publique.</p>';
+  const items = L.length ? `<ul>${L.map(l => `<li><button type="button" data-list="${esc(l.slug)}" data-name="${esc(l.name)}" aria-current="${l.slug === src.list}"><b>${esc(l.name)}</b><span>${l.count != null ? l.count.toLocaleString('fr-FR') + ' films' : ''}</span></button></li>`).join('')}</ul>` : '<p>Aucune liste publique.</p>';
+  const note = listsCache.more ? `<p class="note">Letterboxd n'affiche que les ${L.length} listes modifiées le plus récemment (sur ${listsCache.total}). Pour une autre, colle son lien :</p>` : '<p class="note">Ou colle le lien de n\'importe quelle liste Letterboxd :</p>';
+  $('lists').innerHTML = items + note + `<form class="paste" id="paste"><input id="listUrl" type="url" inputmode="url" placeholder="https://letterboxd.com/pseudo/list/…" autocapitalize="none" spellcheck="false"><button type="submit">Ouvrir</button></form>`;
 };
+$('lists').addEventListener('submit', e => {
+  e.preventDefault();
+  const m = ($('listUrl').value || '').match(/letterboxd\.com\/([A-Za-z0-9_]+)\/list\/([a-z0-9-]+)/i);
+  if (!m) { $('listUrl').setCustomValidity('Lien de liste Letterboxd attendu'); $('listUrl').reportValidity(); return; }
+  $('lists').hidden = true;
+  load(m[1], false, m[2].toLowerCase(), '');
+  scrollTo({ top: 0, behavior: 'smooth' });
+});
+$('lists').addEventListener('input', e => { if (e.target.id === 'listUrl') e.target.setCustomValidity(''); });
 $('lists').addEventListener('click', e => {
   const b = e.target.closest('[data-list]'); if (!b) return;
   $('lists').hidden = true;

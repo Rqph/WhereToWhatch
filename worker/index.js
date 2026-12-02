@@ -65,9 +65,11 @@ async function films(url) {
 }
 
 // Listes publiques d'un membre
+// Letterboxd ne sert sans connexion que la 1re page (les 12 listes modifiées le plus récemment) :
+// les pages suivantes et les autres tris répondent 403.
 async function lists(url) {
-  const user = readUser(url), page = readPage(url);
-  const html = await lb(page === 1 ? `/${user}/lists/` : `/${user}/lists/page/${page}/`);
+  const user = readUser(url), page = 1;
+  const html = await lb(`/${user}/lists/`);
   const out = [];
   for (const chunk of html.split(/<article class="list-summary/).slice(1)) {
     const a = chunk.match(/<h2 class="name[^"]*">\s*<a href="\/[^/]+\/list\/([^/"]+)\/"[^>]*>([\s\S]*?)<\/a>/);
@@ -75,7 +77,8 @@ async function lists(url) {
     const count = (chunk.match(/class="value">([\d,.\s]+)(?:&nbsp;|\s)films?</) || [])[1];
     out.push({ slug: a[1], name: decode(a[2].replace(/<[^>]+>/g, '').trim()), count: count ? +count.replace(/[^\d]/g, '') : null });
   }
-  return json({ user, page, lastPage: lastPageOf(html, `/${user}/lists/`, page), lists: out }, 200, 1800);
+  const total = +((html.match(/title="([\d,.]+)&nbsp;lists?"/) || [])[1] || '0').replace(/[^\d]/g, '');
+  return json({ user, total: total || out.length, more: lastPageOf(html, `/${user}/lists/`, page) > 1, lists: out }, 200, 1800);
 }
 
 function norm(n) {
