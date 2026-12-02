@@ -8,5 +8,5 @@ jobs:
     steps:
       - run: |
           UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
-          for u in /rqph_/lists/page/2/ /rqph_/lists/page/3/ /rqph_/list/2026/page/2/; do curl -s -o /dev/null -w "$u %{http_code} %{redirect_url}\n" -A "$UA" "https://letterboxd.com$u"; done
-          for u in /rqph_/lists/page/2/ /rqph_/lists/page/1/ /rqph_/lists/; do curl -s -w " $u\n" "https://wheretowatch-api.rphmagalhaes.workers.dev/api/lists?user=rqph_&page=2" | head -c 150; echo; break; done
+          for u in /rqph_/lists/page/2/ /rqph_/lists/by/updated/page/2/ /rqph_/lists/by/name/page/2/ /rqph_/lists/by/popular/page/2/ "/rqph_/lists/?page=2"; do curl -s -o /dev/null -w "$u %{http_code}\n" -A "$UA" "https://letterboxd.com$u"; sleep 1; done
+          curl -s -A "$UA" https://letterboxd.com/rqph_/lists/ | grep -oE '<a[^>]*(next|paginate)[^>]*>' | head
