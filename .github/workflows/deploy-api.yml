@@ -53,7 +53,7 @@ jobs:
         run: |
           sleep 8
           echo "--- watchlist"; curl -s "$API/api/watchlist?user=rqph_&page=1" | head -c 600; echo
-          echo "--- film"; curl -s "$API/api/film?slug=drive-my-car" | head -c 600; echo
+          for s in drive-my-car the-godfather; do echo "--- film $s"; curl -s -m 30 -w "\nHTTP %{http_code} en %{time_total}s\n" "$API/api/film?slug=$s" | head -c 900; echo; done
 
       - name: Publier la configuration
         run: |
