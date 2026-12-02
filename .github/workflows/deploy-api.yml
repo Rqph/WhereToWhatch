@@ -53,7 +53,7 @@ jobs:
         run: |
           sleep 8
           echo "--- watchlist"; curl -s "$API/api/watchlist?user=rqph_&page=1" | head -c 600; echo
-          echo "--- lists"; curl -s "$API/api/lists?user=rqph_" | head -c 700; echo
+          echo "--- lists"; curl -s "$API/api/lists?user=rqph_" | head -c 700; echo; echo "--- lists p2"; curl -s "$API/api/lists?user=rqph_&page=2" | head -c 300; echo
           echo "--- list 2026"; curl -s "$API/api/watchlist?user=rqph_&list=2026&page=1" | head -c 400; echo
           for s in drive-my-car the-godfather; do echo "--- film $s"; curl -s -m 30 -w "\nHTTP %{http_code} en %{time_total}s\n" "$API/api/film?slug=$s" | head -c 900; echo; done
 

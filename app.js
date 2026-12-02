@@ -18,13 +18,19 @@ const svcOf = f => f.svc.filter(s => ($('channels').checked || !/\(via /.test(s.
 
 // --- Chargement d'une watchlist
 const DAY = 864e5;
-let API = '', loading = 0;
+let API = '', loading = 0, src = { user: '', list: null, name: '' };
 
+function setTabs() {
+  $('tabWl').setAttribute('aria-selected', String(!src.list && $('lists').hidden));
+  $('tabLists').setAttribute('aria-selected', String(!!src.list || !$('lists').hidden));
+  $('tabLists').textContent = src.list ? 'Liste : ' + src.name : 'Listes';
+}
 function show(user, d) {
   films = (d.films || []).map((f, i) => ({ ...f, key: i, rank: f.rank ?? i }));
   byId = new Map(films.map(f => [String(f.key), f]));
   const when = new Date(d.updated).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
-  $('kicker').innerHTML = `Watchlist de <a href="https://letterboxd.com/${esc(user)}/watchlist/">${esc(user)}</a> · à jour du ${esc(when)}${API ? ' · <a href="#" id="reload">actualiser</a>' : ''}`;
+  const what = src.list ? `Liste <a href="https://letterboxd.com/${esc(user)}/list/${esc(src.list)}/">${esc(src.name || src.list)}</a> de ${esc(user)}` : `Watchlist de <a href="https://letterboxd.com/${esc(user)}/watchlist/">${esc(user)}</a>`;
+  $('kicker').innerHTML = `${what} · à jour du ${esc(when)}${API ? ' · <a href="#" id="reload">actualiser</a>' : ''}`;
   $('lucky').disabled = !films.length;
   fan(); render();
 }
@@ -47,38 +53,44 @@ async function pool(items, n, fn) {
   await Promise.all(Array.from({ length: n }, async () => { while (i < items.length) { const k = i++; await fn(items[k], k); } }));
 }
 
-async function load(user, force) {
-  user = user.trim().toLowerCase().replace(/^@/, '').replace(/^.*letterboxd\.com\//, '').split('/')[0];
+const cleanUser = u => u.trim().toLowerCase().replace(/^@/, '').replace(/^.*letterboxd\.com\//, '').split('/')[0];
+async function load(user, force, list = null, name = '') {
+  user = cleanUser(user);
   if (!user) return;
-  $('user').value = user; store.set('wtw_user', user);
+  if (user !== src.user) listsCache = null;
+  src = { user, list, name };
+  $('user').value = user; store.set('wtw_src', src); setTabs();
   const run = ++loading;
-  const cached = store.get('wtw_u_' + user);
+  const ck = 'wtw_u_' + user + (list ? '|' + list : '');
+  const q = `user=${encodeURIComponent(user)}${list ? '&list=' + encodeURIComponent(list) : ''}`;
+  const cached = store.get(ck);
   if (cached && !force && Date.now() - Date.parse(cached.updated) < DAY) return show(user, cached);
 
-  if (!force) { // watchlist régénérée chaque nuit par GitHub : affichage immédiat
+  if (!force && !list) { // watchlist régénérée chaque nuit par GitHub : affichage immédiat
     try { const d = await getJSON('data/watchlist.json'); if (d.user === user) return show(user, d); } catch (e) {}
   }
   if (!API) return fail("Ce pseudo n'est pas encore disponible : l'API n'est pas branchée.");
   $('goBtn').disabled = true; $('big').textContent = '…';
   $('list').innerHTML = '<div class="loading"><i></i><i></i><i></i><i></i><i></i><i></i></div>';
   try {
-    progress('Lecture de la watchlist…', 0.02);
-    const first = await getJSON(`${API}/api/watchlist?user=${encodeURIComponent(user)}&page=1`);
+    progress(list ? 'Lecture de la liste…' : 'Lecture de la watchlist…', 0.02);
+    const first = await getJSON(`${API}/api/watchlist?${q}&page=1`);
+    if (list && first.name && !name) { src.name = first.name.replace(/^[‘'"“]|[’'"”]$/g, ''); store.set('wtw_src', src); setTabs(); }
     const pages = [first];
     const rest = Array.from({ length: first.lastPage - 1 }, (_, k) => k + 2);
     let got = 1;
     await pool(rest, 4, async p => {
-      pages[p - 1] = await getJSON(`${API}/api/watchlist?user=${encodeURIComponent(user)}&page=${p}`);
-      if (run === loading) progress(`Lecture de la watchlist… page ${++got} / ${first.lastPage}`, 0.1 * got / first.lastPage);
+      pages[p - 1] = await getJSON(`${API}/api/watchlist?${q}&page=${p}`);
+      if (run === loading) progress(`Lecture${list ? ' de la liste' : ' de la watchlist'}… page ${++got} / ${first.lastPage}`, 0.1 * got / first.lastPage);
     });
-    const list = pages.flatMap(p => p.films);
-    if (!list.length) throw new Error('Watchlist vide ou privée');
+    const items = pages.flatMap(p => p.films);
+    if (!items.length) throw new Error(src.list ? 'Liste vide' : 'Watchlist vide ou privée');
 
     // Les dispos déjà connues sur cet appareil servent de cache (12 h)
     const fc = store.get('wtw_films') || {};
-    const out = new Array(list.length);
+    const out = new Array(items.length);
     let done = 0, last = 0;
-    await pool(list, 6, async (f, k) => {
+    await pool(items, 6, async (f, k) => {
       const c = fc[f.slug];
       let d = c && Date.now() - c.t < DAY / 2 && !force ? c.d : null;
       if (!d) {
@@ -88,13 +100,13 @@ async function load(user, force) {
       out[k] = { ...f, ...d, name: f.name, year: f.year || d.year, uri: `https://letterboxd.com/film/${f.slug}/`, rank: k };
       done++;
       if (run !== loading) return;
-      progress(`Recherche des plateformes… ${done} / ${list.length} films`, 0.1 + 0.9 * done / list.length);
+      progress(`Recherche des plateformes… ${done} / ${items.length} films`, 0.1 + 0.9 * done / items.length);
       if (Date.now() - last > 1200) { last = Date.now(); films = out.filter(Boolean).map((x, i) => ({ ...x, key: i })); byId = new Map(films.map(x => [String(x.key), x])); render(); }
     });
     if (run !== loading) return;
     store.set('wtw_films', fc);
     const data = { user, updated: new Date().toISOString(), films: out };
-    store.set('wtw_u_' + user, data);
+    store.set(ck, data);
     $('prog').hidden = true; $('goBtn').disabled = false;
     show(user, data);
   } catch (e) {
@@ -102,11 +114,38 @@ async function load(user, force) {
   }
 }
 
-$('who').addEventListener('submit', e => { e.preventDefault(); load($('user').value); });
-document.addEventListener('click', e => { if (e.target.id === 'reload') { e.preventDefault(); load($('user').value, true); } });
+$('who').addEventListener('submit', e => { e.preventDefault(); $('lists').hidden = true; load($('user').value); });
+document.addEventListener('click', e => { if (e.target.id === 'reload') { e.preventDefault(); load(src.user, true, src.list, src.name); } });
+
+// --- Onglet Listes
+let listsCache = null;
+$('tabWl').onclick = () => { $('lists').hidden = true; if (src.list) load(src.user); else setTabs(); };
+$('tabLists').onclick = async () => {
+  if (!$('lists').hidden) { $('lists').hidden = true; setTabs(); return; }
+  $('lists').hidden = false; setTabs();
+  const user = cleanUser($('user').value) || src.user;
+  if (!API) { $('lists').innerHTML = "<p>Les listes ont besoin de l'API.</p>"; return; }
+  if (!listsCache || listsCache.user !== user) {
+    $('lists').innerHTML = '<p>Chargement des listes…</p>';
+    try {
+      const first = await getJSON(`${API}/api/lists?user=${encodeURIComponent(user)}&page=1`);
+      const pages = [first];
+      await pool(Array.from({ length: first.lastPage - 1 }, (_, k) => k + 2), 3, async p => { pages[p - 1] = await getJSON(`${API}/api/lists?user=${encodeURIComponent(user)}&page=${p}`); });
+      listsCache = { user, lists: pages.flatMap(p => p.lists) };
+    } catch (e) { $('lists').innerHTML = `<p class="err">${esc(e.message)}</p>`; return; }
+  }
+  const L = listsCache.lists;
+  $('lists').innerHTML = L.length ? `<ul>${L.map(l => `<li><button type="button" data-list="${esc(l.slug)}" data-name="${esc(l.name)}" aria-current="${l.slug === src.list}"><b>${esc(l.name)}</b><span>${l.count != null ? l.count.toLocaleString('fr-FR') + ' films' : ''}</span></button></li>`).join('')}</ul>` : '<p>Aucune liste publique.</p>';
+};
+$('lists').addEventListener('click', e => {
+  const b = e.target.closest('[data-list]'); if (!b) return;
+  $('lists').hidden = true;
+  load(listsCache.user, false, b.dataset.list, b.dataset.name);
+  scrollTo({ top: 0, behavior: 'smooth' });
+});
 
 fetch('config.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
-  .then(c => { API = (c.api || '').replace(/\/$/, ''); load(store.get('wtw_user') || 'rqph_'); });
+  .then(c => { API = (c.api || '').replace(/\/$/, ''); const s0 = store.get('wtw_src') || { user: store.get('wtw_user') || 'rqph_' }; load(s0.user, false, s0.list || null, s0.name || ''); });
 
 function fan() {
   const pool = films.filter(f => f.poster && f.svc.length);
@@ -142,7 +181,7 @@ function render() {
   for (const s of [...selected]) if (!counts.has(s)) selected.delete(s);
   const avail = films.filter(f => svcOf(f).length).length;
   $('big').textContent = avail;
-  if ($('prog').hidden) $('statTxt').innerHTML = `films de la watchlist à voir <b>ce soir</b>, sur ${films.length} au total`;
+  if ($('prog').hidden) $('statTxt').innerHTML = `films de la ${src.list ? 'liste' : 'watchlist'} à voir <b>ce soir</b>, sur ${films.length} au total`;
 
   $('chips').innerHTML = `<button class="chip" data-s="" aria-pressed="${!selected.size}" type="button">Toutes <b>${avail}</b></button>` +
     svcs.map(([n, c]) => `<button class="chip" data-s="${esc(n)}" aria-pressed="${selected.has(n)}" type="button" style="--c:${color(n)}"><i></i>${esc(n)} <b>${c}</b></button>`).join('');

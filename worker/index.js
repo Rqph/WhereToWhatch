@@ -67,7 +67,7 @@ async function films(url) {
 // Listes publiques d'un membre
 async function lists(url) {
   const user = readUser(url), page = readPage(url);
-  const html = await lb(`/${user}/lists/page/${page}/`);
+  const html = await lb(page === 1 ? `/${user}/lists/` : `/${user}/lists/page/${page}/`);
   const out = [];
   for (const chunk of html.split(/<article class="list-summary/).slice(1)) {
     const a = chunk.match(/<h2 class="name[^"]*">\s*<a href="\/[^/]+\/list\/([^/"]+)\/"[^>]*>([\s\S]*?)<\/a>/);

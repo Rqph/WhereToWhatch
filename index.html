@@ -56,6 +56,17 @@ h1 em{font-style:normal;color:var(--amb)}
 .err{color:#ff8a7a}
 @media(max-width:380px){.who span{display:none}}
 
+.tabs{display:flex;gap:6px;margin:0 0 16px;padding:4px;background:#ffffff0a;border:1px solid #ffffff14;border-radius:14px;max-width:520px}
+.tabs button{flex:1;min-height:40px;border:0;border-radius:10px;background:none;color:var(--mut);font-weight:600;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px}
+.tabs button[aria-selected=true]{background:var(--amb);color:#1a0f05}
+.lists{margin:0 0 22px;max-width:760px}
+.lists ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.lists li button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;min-height:56px;padding:10px 14px;border-radius:12px;border:1px solid #ffffff1a;background:#ffffff08;cursor:pointer}
+.lists li button:hover,.lists li button[aria-current=true]{border-color:var(--amb);background:#ffb23f14}
+.lists li b{flex:1;font-weight:600;line-height:1.25}
+.lists li span{color:var(--mut);font-size:13px;white-space:nowrap}
+.lists p{color:var(--mut);margin:0}
+
 /* Filtres collants */
 .bar{position:sticky;top:0;z-index:5;background:#0d0a09e8;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:calc(var(--safe-t) + 10px) max(5vw,18px) 10px}
 .tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
@@ -140,6 +151,11 @@ footer{padding:10px max(5vw,18px) calc(30px + env(safe-area-inset-bottom,0px));f
       <div><span>letterboxd.com/</span><input id="user" name="user" placeholder="ton_pseudo" autocapitalize="none" spellcheck="false" enterkeyhint="go" required>
       <button type="submit" id="goBtn">Voir</button></div>
     </form>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tabWl" aria-selected="true">Watchlist</button>
+      <button type="button" role="tab" id="tabLists" aria-selected="false">Listes</button>
+    </div>
+    <div class="lists" id="lists" hidden></div>
     <p class="kicker" id="kicker">Watchlist Letterboxd · streaming légal en France</p>
     <h1>Ce soir,<br>on regarde <em>quoi&nbsp;?</em></h1>
     <div class="stats">
