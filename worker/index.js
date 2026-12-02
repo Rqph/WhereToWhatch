@@ -1,5 +1,6 @@
 // API de WhereToWhatch (Cloudflare Worker)
-//   GET /api/watchlist?user=<pseudo>&page=<n>  → films d'une page de watchlist Letterboxd
+//   GET /api/watchlist?user=<pseudo>&page=<n>[&list=<slug>] → films d'une page de watchlist (ou d'une liste)
+//   GET /api/lists?user=<pseudo>&page=<n>      → listes publiques du membre
 //   GET /api/film?slug=<slug-letterboxd>        → id TMDB + dispos streaming en France
 // Une requête = peu de sous-requêtes, pour rester dans les limites du plan gratuit.
 
@@ -27,12 +28,27 @@ async function lb(path) {
   }
 }
 
-async function watchlist(url) {
+const USER_RE = /^[a-z0-9_]{2,40}$/, SLUG_RE = /^[a-z0-9-]{1,150}$/;
+const readUser = url => {
   const user = (url.searchParams.get('user') || '').trim().toLowerCase();
-  const page = Math.max(1, Math.min(500, parseInt(url.searchParams.get('page') || '1', 10) || 1));
-  if (!/^[a-z0-9_]{2,40}$/.test(user)) throw new HttpError(400, 'Pseudo Letterboxd invalide');
-  const html = await lb(`/${user}/watchlist/page/${page}/`);
-  const films = [], seen = new Set();
+  if (!USER_RE.test(user)) throw new HttpError(400, 'Pseudo Letterboxd invalide');
+  return user;
+};
+const readPage = url => Math.max(1, Math.min(500, parseInt(url.searchParams.get('page') || '1', 10) || 1));
+const lastPageOf = (html, base, page) => {
+  let last = page;
+  for (const p of html.matchAll(new RegExp(base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + 'page/(\\d+)/', 'g'))) last = Math.max(last, +p[1]);
+  return last;
+};
+
+// Films d'une watchlist (sans list) ou d'une liste (list=<slug>)
+async function films(url) {
+  const user = readUser(url), page = readPage(url);
+  const list = (url.searchParams.get('list') || '').trim().toLowerCase();
+  if (list && !SLUG_RE.test(list)) throw new HttpError(400, 'Liste invalide');
+  const base = list ? `/${user}/list/${list}/` : `/${user}/watchlist/`;
+  const html = await lb(`${base}page/${page}/`);
+  const out = [], seen = new Set();
   const re = /<div[^>]+data-(?:item|film)-slug="([^"]+)"[^>]*>/g;
   let m;
   while ((m = re.exec(html))) {
@@ -41,11 +57,25 @@ async function watchlist(url) {
     seen.add(slug);
     const raw = decode((tag.match(/data-(?:item-name|film-name)="([^"]+)"/) || [])[1] || '');
     const year = (raw.match(/\((\d{4})\)\s*$/) || [])[1] || (tag.match(/data-film-release-year="(\d{4})"/) || [])[1] || '';
-    films.push({ slug, name: raw.replace(/\s*\(\d{4}\)\s*$/, '') || slug, year });
+    out.push({ slug, name: raw.replace(/\s*\(\d{4}\)\s*$/, '') || slug, year });
   }
-  let lastPage = page;
-  for (const p of html.matchAll(/\/watchlist\/page\/(\d+)\//g)) lastPage = Math.max(lastPage, +p[1]);
-  return json({ user, page, lastPage, films }, 200, 1800);
+  let name = '';
+  if (list && page === 1) name = decode((html.match(/<meta property="og:title" content="([^"]+)"/) || [])[1] || '');
+  return json({ user, list: list || null, name, page, lastPage: lastPageOf(html, base, page), films: out }, 200, 1800);
+}
+
+// Listes publiques d'un membre
+async function lists(url) {
+  const user = readUser(url), page = readPage(url);
+  const html = await lb(`/${user}/lists/page/${page}/`);
+  const out = [];
+  for (const chunk of html.split(/<article class="list-summary/).slice(1)) {
+    const a = chunk.match(/<h2 class="name[^"]*">\s*<a href="\/[^/]+\/list\/([^/"]+)\/"[^>]*>([\s\S]*?)<\/a>/);
+    if (!a) continue;
+    const count = (chunk.match(/class="value">([\d,.\s]+)(?:&nbsp;|\s)films?</) || [])[1];
+    out.push({ slug: a[1], name: decode(a[2].replace(/<[^>]+>/g, '').trim()), count: count ? +count.replace(/[^\d]/g, '') : null });
+  }
+  return json({ user, page, lastPage: lastPageOf(html, `/${user}/lists/`, page), lists: out }, 200, 1800);
 }
 
 function norm(n) {
@@ -59,7 +89,7 @@ function norm(n) {
 
 async function film(url, env) {
   const slug = (url.searchParams.get('slug') || '').trim().toLowerCase();
-  if (!/^[a-z0-9-]{1,120}$/.test(slug)) throw new HttpError(400, 'Film invalide');
+  if (!SLUG_RE.test(slug)) throw new HttpError(400, 'Film invalide');
   if (!env.TMDB_KEY) throw new HttpError(500, 'TMDB_KEY absente du Worker');
   const html = await lb(`/film/${slug}/`);
   const m = html.match(/data-tmdb-type="(\w+)"[^>]*data-tmdb-id="(\d+)"|data-tmdb-id="(\d+)"[^>]*data-tmdb-type="(\w+)"/);
@@ -88,7 +118,8 @@ export default {
     const url = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
     try {
-      if (url.pathname === '/api/watchlist') return await watchlist(url);
+      if (url.pathname === '/api/watchlist') return await films(url);
+      if (url.pathname === '/api/lists') return await lists(url);
       if (url.pathname === '/api/film') return await film(url, env);
       if (url.pathname === '/' || url.pathname === '/api/health') return json({ ok: true, service: 'wheretowatch-api' });
       return json({ error: 'Introuvable' }, 404);
