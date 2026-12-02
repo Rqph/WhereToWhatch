@@ -8,4 +8,4 @@ jobs:
     steps:
       - run: |
           UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
-          for u in /rqph_/lists/ "/rqph_/lists/?page=2" /rqph_/lists/by/name/ /rqph_/lists/by/name/reverse/ /rqph_/lists/by/newest/ /rqph_/lists/by/oldest/ /rqph_/lists/by/popular/ /rqph_/lists/by/updated/ /rqph_/lists/by/your-activity/; do printf "%s " "$u"; curl -s -A "$UA" "https://letterboxd.com$u" | grep -oE '<h2 class="name[^"]*">\s*<a href="/[^/]+/list/[^/"]+/' | cut -d/ -f4 | tr '\n' ' '; echo; sleep 1; done
+          for u in /rqph_/lists/ "/rqph_/lists/?page=2" /rqph_/lists/by/name/ /rqph_/lists/by/name/reverse/ /rqph_/lists/by/newest/ /rqph_/lists/by/oldest/ /rqph_/lists/by/popular/ /rqph_/lists/by/updated/ /rqph_/lists/by/your-activity/; do printf "%s " "$u"; curl -s -A "$UA" "https://letterboxd.com$u" | tr -d '\n\t' | grep -oE '<h2 class="name[^"]*">\s*<a href="/[^/]+/list/[^/"]+/' | cut -d/ -f4 | tr '\n' ' '; echo; sleep 1; done
