@@ -1,7 +1,7 @@
 {
  "user": "rqph_",
  "source": "letterboxd",
- "updated": "2026-12-03T03:51:54.725Z",
+ "updated": "2026-12-04T05:15:34.950Z",
  "films": [
   {
    "slug": "che-part-two",
@@ -411,15 +411,7 @@
      "free": false
     },
     {
-     "n": "Molotov TV",
-     "free": false
-    },
-    {
      "n": "Paramount+",
-     "free": false
-    },
-    {
-     "n": "SFR Play",
      "free": false
     },
     {
@@ -936,7 +928,12 @@
    "fr": "La Guerre des Prix",
    "poster": "/vyjgmwVgSn10aqDojeztAwnDqWL.jpg",
    "link": "https://www.themoviedb.org/movie/1376412-la-guerre-des-prix/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "Canal+",
+     "free": false
+    }
+   ],
    "rank": 58
   },
   {
@@ -1498,20 +1495,7 @@
    "fr": "Suspiria",
    "poster": "/bfLwAQ27hgSabVsyHe1cT1dHNWp.jpg",
    "link": "https://www.themoviedb.org/movie/11906-suspiria/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Canal+",
-     "free": false
-    },
-    {
-     "n": "Molotov TV",
-     "free": false
-    },
-    {
-     "n": "SFR Play",
-     "free": false
-    }
-   ],
+   "svc": [],
    "rank": 90
   },
   {
@@ -1791,7 +1775,16 @@
    "fr": "La Cité des enfants perdus",
    "poster": "/9hXbsM3Of273RwXkQp74mVD0Gcm.jpg",
    "link": "https://www.themoviedb.org/movie/902-la-cite-des-enfants-perdus/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "Max",
+     "free": false
+    },
+    {
+     "n": "Max (via Prime)",
+     "free": false
+    }
+   ],
    "rank": 108
   },
   {
@@ -2535,6 +2528,10 @@
     {
      "n": "SFR Play",
      "free": false
+    },
+    {
+     "n": "JustWatch TV Free",
+     "free": true
     }
    ],
    "rank": 155
@@ -3231,6 +3228,10 @@
    "link": "https://www.themoviedb.org/movie/85350-boyhood/watch?locale=FR",
    "svc": [
     {
+     "n": "Sooner",
+     "free": false
+    },
+    {
      "n": "Molotov TV",
      "free": false
     },
@@ -3251,12 +3252,7 @@
    "fr": "Portrait de la jeune fille en feu",
    "poster": "/lH2hSK6F1FZmS3ao384kZCMsbCl.jpg",
    "link": "https://www.themoviedb.org/movie/531428-portrait-de-la-jeune-fille-en-feu/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Paramount+",
-     "free": false
-    }
-   ],
+   "svc": [],
    "rank": 193
   },
   {
@@ -3476,6 +3472,14 @@
      "free": false
     },
     {
+     "n": "Canal+",
+     "free": false
+    },
+    {
+     "n": "Molotov TV",
+     "free": false
+    },
+    {
      "n": "Cine+ OCS (via Prime)",
      "free": false
     },
@@ -3627,7 +3631,12 @@
    "fr": "L'enfant d'en haut",
    "poster": "/uv7uvNWBGRO9nEhFVHQtPtdkWsd.jpg",
    "link": "https://www.themoviedb.org/movie/102000-l-enfant-d-en-haut/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "SFR Play",
+     "free": false
+    }
+   ],
    "rank": 211
   },
   {
@@ -4309,7 +4318,16 @@
    "fr": "Flic ou Voyou",
    "poster": "/1wL9rqvi9346OdZs9EptPTEHMOz.jpg",
    "link": "https://www.themoviedb.org/movie/40420-flic-ou-voyou/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "Cine+ OCS (via Prime)",
+     "free": false
+    },
+    {
+     "n": "SFR Play",
+     "free": false
+    }
+   ],
    "rank": 253
   },
   {
@@ -4342,6 +4360,10 @@
    "link": "https://www.themoviedb.org/movie/12504-le-marginal/watch?locale=FR",
    "svc": [
     {
+     "n": "Molotov TV",
+     "free": false
+    },
+    {
      "n": "Cine+ OCS (via Prime)",
      "free": false
     },
@@ -4365,10 +4387,6 @@
    "svc": [
     {
      "n": "Sooner",
-     "free": false
-    },
-    {
-     "n": "Molotov TV",
      "free": false
     }
    ],
@@ -4542,7 +4560,12 @@
    "fr": "La Bête humaine",
    "poster": "/7xykt4ArqOh0lvPBBfEjg4zwpx8.jpg",
    "link": "https://www.themoviedb.org/movie/29415-la-bete-humaine/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "SFR Play",
+     "free": false
+    }
+   ],
    "rank": 264
   },
   {
@@ -5929,10 +5952,6 @@
    "link": "https://www.themoviedb.org/movie/468212-tueurs/watch?locale=FR",
    "svc": [
     {
-     "n": "Paramount+",
-     "free": false
-    },
-    {
      "n": "Max",
      "free": false
     },
@@ -6780,12 +6799,7 @@
    "fr": "Le Sang à la tête",
    "poster": "/7UlK8adtUvnbtOH8btCdlr8IsyH.jpg",
    "link": "https://www.themoviedb.org/movie/74672-le-sang-a-la-tete/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Molotov TV",
-     "free": false
-    }
-   ],
+   "svc": [],
    "rank": 413
   },
   {
@@ -7624,7 +7638,12 @@
    "fr": "Bandolero!",
    "poster": "/sezzyniLlAc2SJ9ZNROwSmj06NS.jpg",
    "link": "https://www.themoviedb.org/movie/41857-bandolero/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "Disney+",
+     "free": false
+    }
+   ],
    "rank": 468
   },
   {
@@ -8344,16 +8363,7 @@
    "fr": "La Proie",
    "poster": "/9VVlDMDhRO0fQUh8y6xwgyzMkb9.jpg",
    "link": "https://www.themoviedb.org/movie/59118-la-proie/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Molotov TV",
-     "free": false
-    },
-    {
-     "n": "SFR Play",
-     "free": false
-    }
-   ],
+   "svc": [],
    "rank": 518
   },
   {
@@ -10099,6 +10109,10 @@
    "link": "https://www.themoviedb.org/movie/24395-the-hill/watch?locale=FR",
    "svc": [
     {
+     "n": "Sooner",
+     "free": false
+    },
+    {
      "n": "Molotov TV",
      "free": false
     }
@@ -10569,8 +10583,13 @@
    "id": 61564,
    "fr": "Bravados",
    "poster": "/bWLmwVwnVVjkV6C4ZYEd2i7s1DW.jpg",
-   "link": "",
-   "svc": [],
+   "link": "https://www.themoviedb.org/movie/61564-the-bravados/watch?locale=FR",
+   "svc": [
+    {
+     "n": "Disney+",
+     "free": false
+    }
+   ],
    "rank": 656
   },
   {
@@ -10895,6 +10914,10 @@
    "link": "https://www.themoviedb.org/movie/37412-warlock/watch?locale=FR",
    "svc": [
     {
+     "n": "Disney+",
+     "free": false
+    },
+    {
      "n": "Sooner",
      "free": false
     },
@@ -11023,10 +11046,6 @@
      "free": false
     },
     {
-     "n": "Paramount+",
-     "free": false
-    },
-    {
      "n": "SFR Play",
      "free": false
     }
@@ -11091,20 +11110,7 @@
    "fr": "The Lobster",
    "poster": "/nSE3MHSJktdxUjWPUKaKREkPAzm.jpg",
    "link": "https://www.themoviedb.org/movie/254320-the-lobster/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Canal+",
-     "free": false
-    },
-    {
-     "n": "Molotov TV",
-     "free": false
-    },
-    {
-     "n": "SFR Play",
-     "free": false
-    }
-   ],
+   "svc": [],
    "rank": 685
   },
   {
@@ -12683,6 +12689,10 @@
     {
      "n": "SFR Play",
      "free": false
+    },
+    {
+     "n": "JustWatch TV Free",
+     "free": true
     }
    ],
    "rank": 771
@@ -13031,6 +13041,10 @@
    "link": "https://www.themoviedb.org/movie/198277-begin-again/watch?locale=FR",
    "svc": [
     {
+     "n": "Sooner",
+     "free": false
+    },
+    {
      "n": "SFR Play",
      "free": false
     }
@@ -13048,6 +13062,10 @@
    "poster": "/h4wjbuC61iMaCqrO3bmGQ3ibuJE.jpg",
    "link": "https://www.themoviedb.org/movie/122917-the-hobbit-the-battle-of-the-five-armies/watch?locale=FR",
    "svc": [
+    {
+     "n": "Netflix",
+     "free": false
+    },
     {
      "n": "Prime Video",
      "free": false
@@ -13143,14 +13161,6 @@
      "free": false
     },
     {
-     "n": "Molotov TV",
-     "free": false
-    },
-    {
-     "n": "SFR Play",
-     "free": false
-    },
-    {
      "n": "Max",
      "free": false
     },
@@ -13175,16 +13185,7 @@
    "fr": "Sympathy for Mister Vengeance",
    "poster": "/v5BdcarFjDzhpkvvKqH7ItaaBvW.jpg",
    "link": "https://www.themoviedb.org/movie/4689-bogsuneun-naui-geos/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Molotov TV",
-     "free": false
-    },
-    {
-     "n": "SFR Play",
-     "free": false
-    }
-   ],
+   "svc": [],
    "rank": 796
   },
   {
@@ -13253,17 +13254,8 @@
    "id": 23606,
    "fr": "A Scene at the Sea",
    "poster": "/rlsbE8aXyOkUsafOMCk075UIM7W.jpg",
-   "link": "https://www.themoviedb.org/movie/23606-ano-xia-ichiban-jing-kana-hai/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Molotov TV",
-     "free": false
-    },
-    {
-     "n": "SFR Play",
-     "free": false
-    }
-   ],
+   "link": "",
+   "svc": [],
    "rank": 801
   },
   {
@@ -13568,14 +13560,6 @@
     {
      "n": "Sooner",
      "free": false
-    },
-    {
-     "n": "Molotov TV",
-     "free": false
-    },
-    {
-     "n": "SFR Play",
-     "free": false
     }
    ],
    "rank": 819
@@ -13616,16 +13600,7 @@
    "fr": "Lady Vengeance",
    "poster": "/j39CmXhKZQ24u0CgBY454S0e0og.jpg",
    "link": "https://www.themoviedb.org/movie/4550-chinjeolhan-geumjassi/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Molotov TV",
-     "free": false
-    },
-    {
-     "n": "SFR Play",
-     "free": false
-    }
-   ],
+   "svc": [],
    "rank": 822
   },
   {
@@ -13934,14 +13909,6 @@
     {
      "n": "Sooner",
      "free": false
-    },
-    {
-     "n": "Molotov TV",
-     "free": false
-    },
-    {
-     "n": "SFR Play",
-     "free": false
     }
    ],
    "rank": 840
@@ -14070,16 +14037,7 @@
    "fr": "Le Stratège",
    "poster": "/1Cd8lw2kdUwX65xKIlh7ebOvNqu.jpg",
    "link": "https://www.themoviedb.org/movie/60308-moneyball/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Molotov TV",
-     "free": false
-    },
-    {
-     "n": "SFR Play",
-     "free": false
-    }
-   ],
+   "svc": [],
    "rank": 848
   },
   {
@@ -14221,10 +14179,6 @@
    "poster": "/zw0JOpVE5IFE8IfAm8zRX0AkB3O.jpg",
    "link": "https://www.themoviedb.org/movie/793-blue-velvet/watch?locale=FR",
    "svc": [
-    {
-     "n": "Molotov TV",
-     "free": false
-    },
     {
      "n": "MGM (via Prime)",
      "free": false
@@ -14428,7 +14382,12 @@
    "fr": "Capitaine Blood",
    "poster": "/x3cdHlTeYRDryoMsS3ETVBaefIg.jpg",
    "link": "https://www.themoviedb.org/movie/16905-captain-blood/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "Molotov TV",
+     "free": false
+    }
+   ],
    "rank": 869
   },
   {
@@ -14757,10 +14716,6 @@
    "poster": "/4dYVFb0PsN8mtdfFac4Hzi3BhcM.jpg",
    "link": "https://www.themoviedb.org/movie/5176-3-10-to-yuma/watch?locale=FR",
    "svc": [
-    {
-     "n": "Canal+",
-     "free": false
-    },
     {
      "n": "Molotov TV",
      "free": false
@@ -15549,11 +15504,19 @@
    "link": "https://www.themoviedb.org/movie/1018-mulholland-drive/watch?locale=FR",
    "svc": [
     {
+     "n": "Canal+",
+     "free": false
+    },
+    {
      "n": "MUBI",
      "free": false
     },
     {
      "n": "Sooner",
+     "free": false
+    },
+    {
+     "n": "Cine+ OCS (via Prime)",
      "free": false
     },
     {
@@ -15843,10 +15806,6 @@
     {
      "n": "Sooner",
      "free": false
-    },
-    {
-     "n": "SFR Play",
-     "free": false
     }
    ],
    "rank": 945
@@ -16057,7 +16016,12 @@
    "fr": "L'Homme qui tua Liberty Valance",
    "poster": "/6jTZ83zj8Uu2qVflOLmqbwWlu7v.jpg",
    "link": "https://www.themoviedb.org/movie/11697-the-man-who-shot-liberty-valance/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "LaCinetek",
+     "free": false
+    }
+   ],
    "rank": 953
   },
   {
@@ -16455,10 +16419,6 @@
     {
      "n": "Arte",
      "free": true
-    },
-    {
-     "n": "Molotov TV",
-     "free": true
     }
    ],
    "rank": 972
@@ -16473,7 +16433,12 @@
    "fr": "La vie est belle",
    "poster": "/niniH26VfSTF7fefLWwipvNFGbL.jpg",
    "link": "https://www.themoviedb.org/movie/1585-it-s-a-wonderful-life/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "LaCinetek",
+     "free": false
+    }
+   ],
    "rank": 973
   },
   {
