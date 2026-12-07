@@ -1,7 +1,7 @@
 {
  "user": "rqph_",
  "source": "letterboxd",
- "updated": "2026-12-06T13:31:41.673Z",
+ "updated": "2026-12-07T15:23:36.763Z",
  "films": [
   {
    "slug": "che-part-two",
@@ -1076,10 +1076,6 @@
    "svc": [
     {
      "n": "Molotov TV",
-     "free": false
-    },
-    {
-     "n": "Cine+ OCS (via Prime)",
      "free": false
     },
     {
@@ -2185,7 +2181,12 @@
    "fr": "Le Cri des gardes",
    "poster": "/h2Vd12ydme5C8ZfYoVp2q9TI0yK.jpg",
    "link": "https://www.themoviedb.org/movie/1254800-le-cri-des-gardes/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "Canal+",
+     "free": false
+    }
+   ],
    "rank": 135
   },
   {
@@ -3636,6 +3637,10 @@
     },
     {
      "n": "SFR Play",
+     "free": false
+    },
+    {
+     "n": "france.tv (via Prime)",
      "free": false
     }
    ],
@@ -12155,16 +12160,8 @@
    "link": "https://www.themoviedb.org/movie/18264-the-man-from-laramie/watch?locale=FR",
    "svc": [
     {
-     "n": "TF1+",
-     "free": false
-    },
-    {
      "n": "SFR Play",
      "free": false
-    },
-    {
-     "n": "Arte",
-     "free": true
     },
     {
      "n": "Molotov TV",
@@ -12388,6 +12385,10 @@
     },
     {
      "n": "Molotov TV",
+     "free": false
+    },
+    {
+     "n": "Cine+ OCS (via Prime)",
      "free": false
     },
     {
@@ -12831,6 +12832,10 @@
     },
     {
      "n": "Cine+ OCS (via Prime)",
+     "free": false
+    },
+    {
+     "n": "MUBI (via Prime)",
      "free": false
     },
     {
