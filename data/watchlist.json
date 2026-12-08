@@ -1,7 +1,7 @@
 {
  "user": "rqph_",
  "source": "letterboxd",
- "updated": "2026-12-07T15:23:36.763Z",
+ "updated": "2026-12-08T15:32:19.146Z",
  "films": [
   {
    "slug": "che-part-two",
@@ -1072,17 +1072,8 @@
    "id": 5335,
    "fr": "Théorème",
    "poster": "/f9b4L6339GeGWASSLEFQSBbbF60.jpg",
-   "link": "https://www.themoviedb.org/movie/5335-teorema/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Molotov TV",
-     "free": false
-    },
-    {
-     "n": "SFR Play",
-     "free": false
-    }
-   ],
+   "link": "",
+   "svc": [],
    "rank": 66
   },
   {
@@ -6521,6 +6512,10 @@
     {
      "n": "Molotov TV",
      "free": false
+    },
+    {
+     "n": "SFR Play",
+     "free": false
     }
    ],
    "rank": 393
@@ -9792,6 +9787,10 @@
      "free": false
     },
     {
+     "n": "JustWatch TV Plus",
+     "free": false
+    },
+    {
      "n": "Sooner",
      "free": false
     },
@@ -9802,6 +9801,10 @@
     {
      "n": "SFR Play",
      "free": false
+    },
+    {
+     "n": "JustWatch TV Free",
+     "free": true
     }
    ],
    "rank": 601
@@ -10141,6 +10144,10 @@
      "free": false
     },
     {
+     "n": "SFR Play",
+     "free": false
+    },
+    {
      "n": "Plex",
      "free": true
     }
@@ -10177,6 +10184,10 @@
     },
     {
      "n": "Molotov TV",
+     "free": false
+    },
+    {
+     "n": "SFR Play",
      "free": false
     }
    ],
@@ -12160,10 +12171,6 @@
    "link": "https://www.themoviedb.org/movie/18264-the-man-from-laramie/watch?locale=FR",
    "svc": [
     {
-     "n": "SFR Play",
-     "free": false
-    },
-    {
      "n": "Molotov TV",
      "free": true
     }
@@ -12823,6 +12830,10 @@
      "free": false
     },
     {
+     "n": "MUBI",
+     "free": false
+    },
+    {
      "n": "Molotov TV",
      "free": false
     },
@@ -13133,6 +13144,10 @@
    "link": "https://www.themoviedb.org/movie/198277-begin-again/watch?locale=FR",
    "svc": [
     {
+     "n": "Prime Video",
+     "free": false
+    },
+    {
      "n": "Sooner",
      "free": false
     },
@@ -13250,6 +13265,10 @@
     },
     {
      "n": "Prime Video",
+     "free": false
+    },
+    {
+     "n": "Molotov TV",
      "free": false
     },
     {
@@ -13880,12 +13899,7 @@
    "fr": "Sur la route de Madison",
    "poster": "/tSqlgE0vUG896MiK9YHBPe0buNO.jpg",
    "link": "https://www.themoviedb.org/movie/688-the-bridges-of-madison-county/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Molotov TV",
-     "free": false
-    }
-   ],
+   "svc": [],
    "rank": 832
   },
   {
@@ -16372,12 +16386,7 @@
    "fr": "Sueurs froides",
    "poster": "/hkhbbSQdsV3U0HtuPugHfx2wOi9.jpg",
    "link": "https://www.themoviedb.org/movie/426-vertigo/watch?locale=FR",
-   "svc": [
-    {
-     "n": "SFR Play",
-     "free": false
-    }
-   ],
+   "svc": [],
    "rank": 965
   },
   {
