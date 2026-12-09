@@ -1,7 +1,7 @@
 {
  "user": "rqph_",
  "source": "letterboxd",
- "updated": "2026-12-08T15:32:19.146Z",
+ "updated": "2026-12-09T17:58:50.647Z",
  "films": [
   {
    "slug": "che-part-two",
@@ -531,7 +531,7 @@
    "id": 1666700,
    "fr": "Les Survivants du Che",
    "poster": "/qTiIhMhbE9i9LN4R9E1fCquW9c1.jpg",
-   "link": "",
+   "link": "https://www.themoviedb.org/movie/1666700-les-survivants-du-che/watch?locale=FR",
    "svc": [],
    "rank": 34
   },
@@ -558,7 +558,12 @@
    "fr": "L'Être Aimé",
    "poster": "/8rm11gZnmFz1E8A5RjW90jFCWk1.jpg",
    "link": "https://www.themoviedb.org/movie/1074074-el-ser-querido/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "Canal+",
+     "free": false
+    }
+   ],
    "rank": 36
   },
   {
@@ -2792,6 +2797,10 @@
     {
      "n": "LaCinetek",
      "free": false
+    },
+    {
+     "n": "LaCinetek (via Prime)",
+     "free": false
     }
    ],
    "rank": 171
@@ -3284,6 +3293,10 @@
    "poster": "/oEoVMLxQAgWlX0IUVty8orD7DrQ.jpg",
    "link": "https://www.themoviedb.org/movie/1402-the-pursuit-of-happyness/watch?locale=FR",
    "svc": [
+    {
+     "n": "Molotov TV",
+     "free": false
+    },
     {
      "n": "SFR Play",
      "free": false
@@ -6774,6 +6787,10 @@
     },
     {
      "n": "Shadowz",
+     "free": false
+    },
+    {
+     "n": "LaCinetek (via Prime)",
      "free": false
     }
    ],
@@ -14527,6 +14544,10 @@
     {
      "n": "Max (via Prime)",
      "free": false
+    },
+    {
+     "n": "LaCinetek (via Prime)",
+     "free": false
     }
    ],
    "rank": 870
@@ -15271,7 +15292,7 @@
    "id": 33320,
    "fr": "Millennium Actress",
    "poster": "/sbrJA7GSBhLBMbBRUp2NFl0Vo4H.jpg",
-   "link": "https://www.themoviedb.org/movie/33320-qian-nian-nu-you/watch?locale=FR",
+   "link": "",
    "svc": [],
    "rank": 909
   },
@@ -15903,6 +15924,10 @@
     {
      "n": "Sooner",
      "free": false
+    },
+    {
+     "n": "SFR Play",
+     "free": false
     }
    ],
    "rank": 943
@@ -16056,6 +16081,10 @@
     {
      "n": "Max (via Prime)",
      "free": false
+    },
+    {
+     "n": "LaCinetek (via Prime)",
+     "free": false
     }
    ],
    "rank": 948
@@ -16116,6 +16145,10 @@
    "svc": [
     {
      "n": "LaCinetek",
+     "free": false
+    },
+    {
+     "n": "LaCinetek (via Prime)",
      "free": false
     }
    ],
@@ -16532,6 +16565,10 @@
    "svc": [
     {
      "n": "LaCinetek",
+     "free": false
+    },
+    {
+     "n": "LaCinetek (via Prime)",
      "free": false
     }
    ],
