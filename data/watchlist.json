@@ -1,7 +1,7 @@
 {
  "user": "rqph_",
  "source": "letterboxd",
- "updated": "2026-12-09T17:58:50.647Z",
+ "updated": "2026-12-10T19:43:41.831Z",
  "films": [
   {
    "slug": "che-part-two",
@@ -11659,6 +11659,10 @@
    "link": "https://www.themoviedb.org/movie/10697-le-gout-des-autres/watch?locale=FR",
    "svc": [
     {
+     "n": "TF1+",
+     "free": false
+    },
+    {
      "n": "Paramount+",
      "free": false
     },
@@ -12666,15 +12670,7 @@
    "link": "https://www.themoviedb.org/movie/345-eyes-wide-shut/watch?locale=FR",
    "svc": [
     {
-     "n": "Prime Video",
-     "free": false
-    },
-    {
      "n": "Max",
-     "free": false
-    },
-    {
-     "n": "Max (via Prime)",
      "free": false
     }
    ],
@@ -13308,12 +13304,9 @@
    "name": "Sympathy for Mr. Vengeance",
    "year": "2002",
    "uri": "https://letterboxd.com/film/sympathy-for-mr-vengeance/",
-   "found": true,
-   "id": 4689,
-   "fr": "Sympathy for Mister Vengeance",
-   "poster": "/v5BdcarFjDzhpkvvKqH7ItaaBvW.jpg",
-   "link": "https://www.themoviedb.org/movie/4689-bogsuneun-naui-geos/watch?locale=FR",
+   "found": false,
    "svc": [],
+   "err": true,
    "rank": 795
   },
   {
@@ -15259,6 +15252,10 @@
    "link": "https://www.themoviedb.org/movie/10907-the-adventures-of-robin-hood/watch?locale=FR",
    "svc": [
     {
+     "n": "Molotov TV",
+     "free": false
+    },
+    {
      "n": "Cine+ OCS (via Prime)",
      "free": false
     }
@@ -16535,10 +16532,6 @@
     },
     {
      "n": "Paramount+",
-     "free": false
-    },
-    {
-     "n": "SFR Play",
      "free": false
     },
     {
