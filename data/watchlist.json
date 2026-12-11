@@ -1,7 +1,7 @@
 {
  "user": "rqph_",
  "source": "letterboxd",
- "updated": "2026-12-10T19:43:41.831Z",
+ "updated": "2026-12-11T20:56:03.752Z",
  "films": [
   {
    "slug": "che-part-two",
@@ -1593,7 +1593,7 @@
    "uri": "https://letterboxd.com/film/the-rays-and-shadows/",
    "found": true,
    "id": 1318335,
-   "fr": "Les Rayons et les Ombres",
+   "fr": "Les rayons et les ombres",
    "poster": "/TPo1gsNCswrgyxrqdGN44OmPuH.jpg",
    "link": "https://www.themoviedb.org/movie/1318335-les-rayons-et-les-ombres/watch?locale=FR",
    "svc": [
@@ -3805,7 +3805,12 @@
    "fr": "La Belle et la Bête",
    "poster": "/eDVFP076HkfD2LL29aja6zGh6As.jpg",
    "link": "https://www.themoviedb.org/movie/648-la-belle-et-la-bete/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "Molotov TV",
+     "free": true
+    }
+   ],
    "rank": 221
   },
   {
@@ -4526,12 +4531,7 @@
    "fr": "Le Quai des Brumes",
    "poster": "/wVeviPHvt2nI4ckGXJm324aZiLZ.jpg",
    "link": "https://www.themoviedb.org/movie/46326-le-quai-des-brumes/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Molotov TV",
-     "free": true
-    }
-   ],
+   "svc": [],
    "rank": 261
   },
   {
@@ -6416,6 +6416,14 @@
     {
      "n": "Netflix",
      "free": false
+    },
+    {
+     "n": "Max",
+     "free": false
+    },
+    {
+     "n": "Max (via Prime)",
+     "free": false
     }
    ],
    "rank": 387
@@ -6787,10 +6795,6 @@
     },
     {
      "n": "Shadowz",
-     "free": false
-    },
-    {
-     "n": "LaCinetek (via Prime)",
      "free": false
     }
    ],
@@ -10766,10 +10770,6 @@
      "free": false
     },
     {
-     "n": "Action Max (via Prime)",
-     "free": false
-    },
-    {
      "n": "Rakuten TV",
      "free": true
     }
@@ -11504,10 +11504,6 @@
     {
      "n": "Prime Video",
      "free": false
-    },
-    {
-     "n": "Molotov TV",
-     "free": false
     }
    ],
    "rank": 702
@@ -11667,8 +11663,16 @@
      "free": false
     },
     {
+     "n": "SFR Play",
+     "free": false
+    },
+    {
      "n": "Paramount+ (via Prime)",
      "free": false
+    },
+    {
+     "n": "Arte",
+     "free": true
     },
     {
      "n": "Molotov TV",
@@ -12973,10 +12977,6 @@
    "link": "https://www.themoviedb.org/movie/19067-the-duellists/watch?locale=FR",
    "svc": [
     {
-     "n": "Paramount+",
-     "free": false
-    },
-    {
      "n": "Paramount+ (via Prime)",
      "free": false
     }
@@ -13195,10 +13195,6 @@
      "free": false
     },
     {
-     "n": "Molotov TV",
-     "free": false
-    },
-    {
      "n": "TF1+",
      "free": false
     }
@@ -13304,9 +13300,12 @@
    "name": "Sympathy for Mr. Vengeance",
    "year": "2002",
    "uri": "https://letterboxd.com/film/sympathy-for-mr-vengeance/",
-   "found": false,
+   "found": true,
+   "id": 4689,
+   "fr": "Sympathy for Mister Vengeance",
+   "poster": "/v5BdcarFjDzhpkvvKqH7ItaaBvW.jpg",
+   "link": "https://www.themoviedb.org/movie/4689-bogsuneun-naui-geos/watch?locale=FR",
    "svc": [],
-   "err": true,
    "rank": 795
   },
   {
@@ -13853,7 +13852,12 @@
    "fr": "Le Grand Bleu",
    "poster": "/eoO9OkhstHjgODeUAlW2xr6BxRD.jpg",
    "link": "https://www.themoviedb.org/movie/175-le-grand-bleu/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "Molotov TV",
+     "free": false
+    }
+   ],
    "rank": 829
   },
   {
@@ -15199,6 +15203,10 @@
    "link": "https://www.themoviedb.org/movie/6844-the-ten-commandments/watch?locale=FR",
    "svc": [
     {
+     "n": "Molotov TV",
+     "free": false
+    },
+    {
      "n": "Paramount+",
      "free": false
     },
@@ -16052,6 +16060,10 @@
     {
      "n": "Molotov TV",
      "free": false
+    },
+    {
+     "n": "Action Max (via Prime)",
+     "free": false
     }
    ],
    "rank": 947
@@ -16540,6 +16552,10 @@
     },
     {
      "n": "Arte",
+     "free": true
+    },
+    {
+     "n": "Molotov TV",
      "free": true
     }
    ],
