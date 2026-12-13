@@ -1,7 +1,7 @@
 {
  "user": "rqph_",
  "source": "letterboxd",
- "updated": "2026-12-12T19:41:36.976Z",
+ "updated": "2026-12-13T19:07:55.611Z",
  "films": [
   {
    "slug": "che-part-two",
@@ -2023,10 +2023,6 @@
    "svc": [
     {
      "n": "MGM (via Prime)",
-     "free": false
-    },
-    {
-     "n": "SFR Play",
      "free": false
     }
    ],
@@ -5175,10 +5171,6 @@
    "link": "https://www.themoviedb.org/movie/43356-the-stranger-wore-a-gun/watch?locale=FR",
    "svc": [
     {
-     "n": "SFR Play",
-     "free": false
-    },
-    {
      "n": "Plex",
      "free": true
     }
@@ -8181,7 +8173,7 @@
    "found": true,
    "id": 381283,
    "fr": "mother !",
-   "poster": "/zhDkm8Bs10VDYlpDsq4dnbebzik.jpg",
+   "poster": "/2yOKarmL8B4oXaLXUdHu882SUbu.jpg",
    "link": "https://www.themoviedb.org/movie/381283-mother/watch?locale=FR",
    "svc": [
     {
@@ -8336,7 +8328,12 @@
    "fr": "Le Fils du Désert",
    "poster": "/To0qPqJ6EOXyRvTdSYLMtJwn58.jpg",
    "link": "https://www.themoviedb.org/movie/29244-3-godfathers/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "Molotov TV",
+     "free": true
+    }
+   ],
    "rank": 512
   },
   {
@@ -10761,10 +10758,6 @@
    "poster": "/36zQcTVrOm69fgn34GuTX2NHTsF.jpg",
    "link": "https://www.themoviedb.org/movie/449924-ye-wen-4/watch?locale=FR",
    "svc": [
-    {
-     "n": "Molotov TV",
-     "free": false
-    },
     {
      "n": "Rakuten TV",
      "free": true
