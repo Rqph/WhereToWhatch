@@ -1,7 +1,7 @@
 {
  "user": "rqph_",
  "source": "letterboxd",
- "updated": "2026-12-13T19:07:55.611Z",
+ "updated": "2026-12-14T20:55:00.831Z",
  "films": [
   {
    "slug": "che-part-two",
@@ -2191,7 +2191,12 @@
    "fr": "Le Testament d'Ann Lee",
    "poster": "/kVa32BHWeXU52ov8obUUTbt7Ltm.jpg",
    "link": "https://www.themoviedb.org/movie/1401281-the-testament-of-ann-lee/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "Disney+",
+     "free": false
+    }
+   ],
    "rank": 136
   },
   {
@@ -13678,7 +13683,12 @@
    "fr": "Aviator",
    "poster": "/8J1W3R6ai8JabP54Igx0Ed2RLJf.jpg",
    "link": "https://www.themoviedb.org/movie/2567-the-aviator/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "Canal+",
+     "free": false
+    }
+   ],
    "rank": 818
   },
   {
@@ -14265,6 +14275,14 @@
    "poster": "/bpi3PEGT4674CrUjj2rqOkUuoAp.jpg",
    "link": "https://www.themoviedb.org/movie/192-the-name-of-the-rose/watch?locale=FR",
    "svc": [
+    {
+     "n": "TF1+",
+     "free": false
+    },
+    {
+     "n": "Arte",
+     "free": true
+    },
     {
      "n": "Molotov TV",
      "free": true
