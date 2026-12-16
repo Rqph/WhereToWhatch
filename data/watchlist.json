@@ -1,7 +1,7 @@
 {
  "user": "rqph_",
  "source": "letterboxd",
- "updated": "2026-12-16T00:24:29.973Z",
+ "updated": "2026-12-16T15:25:57.439Z",
  "films": [
   {
    "slug": "che-part-two",
@@ -2393,10 +2393,6 @@
      "free": false
     },
     {
-     "n": "Paramount+",
-     "free": false
-    },
-    {
      "n": "SFR Play",
      "free": false
     }
@@ -2551,6 +2547,10 @@
    "svc": [
     {
      "n": "Prime Video",
+     "free": false
+    },
+    {
+     "n": "MUBI",
      "free": false
     },
     {
