@@ -1,7 +1,7 @@
 {
  "user": "rqph_",
  "source": "letterboxd",
- "updated": "2026-12-16T15:25:57.439Z",
+ "updated": "2026-12-17T10:59:43.642Z",
  "films": [
   {
    "slug": "che-part-two",
@@ -405,12 +405,7 @@
    "fr": "La Graine et le Mulet",
    "poster": "/fqEJAEiFlo8flo5AQMeLLP5Rmno.jpg",
    "link": "https://www.themoviedb.org/movie/8280-la-graine-et-le-mulet/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Paramount+",
-     "free": false
-    }
-   ],
+   "svc": [],
    "rank": 26
   },
   {
@@ -1809,7 +1804,7 @@
    "found": true,
    "id": 14784,
    "fr": "The Fall",
-   "poster": "/ez7xavvDr5yDz4sSvI55xDp0BoU.jpg",
+   "poster": "/g3RKh7Gp2lDUnXQ0ZXq7xpdwA9e.jpg",
    "link": "https://www.themoviedb.org/movie/14784-the-fall/watch?locale=FR",
    "svc": [
     {
@@ -3242,6 +3237,10 @@
    "poster": "/7weeodtjEEurGSfQFMvqddkIdHx.jpg",
    "link": "https://www.themoviedb.org/movie/503919-the-lighthouse/watch?locale=FR",
    "svc": [
+    {
+     "n": "MUBI",
+     "free": false
+    },
     {
      "n": "MUBI (via Prime)",
      "free": false
@@ -11095,12 +11094,7 @@
    "fr": "Madres paralelas",
    "poster": "/cjShlda2gFJyC5Rf0LWyigDymMy.jpg",
    "link": "https://www.themoviedb.org/movie/766798-madres-paralelas/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Paramount+",
-     "free": false
-    }
-   ],
+   "svc": [],
    "rank": 679
   },
   {
@@ -15066,10 +15060,6 @@
      "free": false
     },
     {
-     "n": "Disney+",
-     "free": false
-    },
-    {
      "n": "Molotov TV",
      "free": false
     },
@@ -15679,12 +15669,7 @@
    "fr": "Le Guépard",
    "poster": "/h0YOTruw3MVF5lMUvMrsfBN6mpC.jpg",
    "link": "https://www.themoviedb.org/movie/1040-il-gattopardo/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Paramount+",
-     "free": false
-    }
-   ],
+   "svc": [],
    "rank": 928
   },
   {
