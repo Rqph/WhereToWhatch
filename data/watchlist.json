@@ -1,7 +1,7 @@
 {
  "user": "rqph_",
  "source": "letterboxd",
- "updated": "2026-12-17T10:59:43.642Z",
+ "updated": "2026-12-18T10:35:10.113Z",
  "films": [
   {
    "slug": "che-part-two",
@@ -133,10 +133,6 @@
     },
     {
      "n": "Plex",
-     "free": true
-    },
-    {
-     "n": "Filmzie",
      "free": true
     }
    ],
@@ -1793,7 +1789,12 @@
    "fr": "Les Cent et Une Nuits de Simon Cinéma",
    "poster": "/kwGJjP3DccwOsypCqs2XrtoZti.jpg",
    "link": "https://www.themoviedb.org/movie/94771-les-cent-et-une-nuits-de-simon-cinema/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "Molotov TV",
+     "free": false
+    }
+   ],
    "rank": 110
   },
   {
@@ -1804,7 +1805,7 @@
    "found": true,
    "id": 14784,
    "fr": "The Fall",
-   "poster": "/g3RKh7Gp2lDUnXQ0ZXq7xpdwA9e.jpg",
+   "poster": "/ez7xavvDr5yDz4sSvI55xDp0BoU.jpg",
    "link": "https://www.themoviedb.org/movie/14784-the-fall/watch?locale=FR",
    "svc": [
     {
@@ -2215,7 +2216,7 @@
    "found": true,
    "id": 607394,
    "fr": "The Way of the Wind",
-   "poster": "/z0fY2kqjVEZvqvVf88iKu1RLzdk.jpg",
+   "poster": "/wW1Ppp6hgsBQhnbhFAdROEpo3lp.jpg",
    "link": "",
    "svc": [],
    "rank": 138
@@ -4166,7 +4167,12 @@
    "fr": "Manon des sources",
    "poster": "/7sChaEWyYtsO8gDugPTYzGKpWQZ.jpg",
    "link": "https://www.themoviedb.org/movie/4481-manon-des-sources/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "Molotov TV",
+     "free": false
+    }
+   ],
    "rank": 243
   },
   {
@@ -7383,6 +7389,10 @@
     {
      "n": "Disney+",
      "free": false
+    },
+    {
+     "n": "TF1+",
+     "free": false
     }
    ],
    "rank": 449
@@ -9450,7 +9460,7 @@
    "found": true,
    "id": 11928,
    "fr": "Tetro",
-   "poster": "/t2FKTAf9aQoRgU0Z5KTJJwBfDCF.jpg",
+   "poster": "/zxVAfZJslwUg15v5cNcx5J5851C.jpg",
    "link": "https://www.themoviedb.org/movie/11928-tetro/watch?locale=FR",
    "svc": [
     {
@@ -10109,6 +10119,10 @@
     {
      "n": "MGM (via Prime)",
      "free": false
+    },
+    {
+     "n": "Molotov TV",
+     "free": true
     }
    ],
    "rank": 619
@@ -11854,10 +11868,6 @@
     {
      "n": "Prime Video",
      "free": false
-    },
-    {
-     "n": "TF1+",
-     "free": false
     }
    ],
    "rank": 721
@@ -13594,7 +13604,7 @@
    "found": true,
    "id": 102,
    "fr": "Open Hearts",
-   "poster": "/1Enw6z6ul5TVXWIIyX17AJSgknM.jpg",
+   "poster": "/oR4Hzc17SqjfPzKbR8Qcy5QxZJF.jpg",
    "link": "",
    "svc": [],
    "rank": 813
@@ -15439,7 +15449,12 @@
    "fr": "Autopsie d'un meurtre",
    "poster": "/ArLco9bmJgwA4quPDDdyoU4Zxcd.jpg",
    "link": "https://www.themoviedb.org/movie/93-anatomy-of-a-murder/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "SFR Play",
+     "free": false
+    }
+   ],
    "rank": 916
   },
   {
@@ -16334,12 +16349,7 @@
    "fr": "Il était une fois en Amérique",
    "poster": "/qfuO1yue5bQnocFiOUM07dwLdmo.jpg",
    "link": "https://www.themoviedb.org/movie/311-once-upon-a-time-in-america/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Disney+",
-     "free": false
-    }
-   ],
+   "svc": [],
    "rank": 960
   },
   {
@@ -16545,10 +16555,6 @@
     },
     {
      "n": "Arte",
-     "free": true
-    },
-    {
-     "n": "Molotov TV",
      "free": true
     }
    ],
