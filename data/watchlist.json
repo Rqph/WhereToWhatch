@@ -1,7 +1,7 @@
 {
  "user": "rqph_",
  "source": "letterboxd",
- "updated": "2026-12-18T10:35:10.113Z",
+ "updated": "2026-12-19T10:04:53.456Z",
  "films": [
   {
    "slug": "che-part-two",
@@ -133,6 +133,10 @@
     },
     {
      "n": "Plex",
+     "free": true
+    },
+    {
+     "n": "Filmzie",
      "free": true
     }
    ],
@@ -1789,12 +1793,7 @@
    "fr": "Les Cent et Une Nuits de Simon Cinéma",
    "poster": "/kwGJjP3DccwOsypCqs2XrtoZti.jpg",
    "link": "https://www.themoviedb.org/movie/94771-les-cent-et-une-nuits-de-simon-cinema/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Molotov TV",
-     "free": false
-    }
-   ],
+   "svc": [],
    "rank": 110
   },
   {
@@ -12353,7 +12352,12 @@
    "fr": "Elvis",
    "poster": "/cRFWtZIyPing73YhMrsp3W1uBO4.jpg",
    "link": "https://www.themoviedb.org/movie/614934-elvis/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "Molotov TV",
+     "free": true
+    }
+   ],
    "rank": 746
   },
   {
@@ -13687,6 +13691,10 @@
    "svc": [
     {
      "n": "Canal+",
+     "free": false
+    },
+    {
+     "n": "Molotov TV",
      "free": false
     }
    ],
@@ -16071,10 +16079,6 @@
     },
     {
      "n": "Molotov TV",
-     "free": false
-    },
-    {
-     "n": "Action Max (via Prime)",
      "free": false
     }
    ],
