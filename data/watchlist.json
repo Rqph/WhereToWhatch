@@ -1,7 +1,7 @@
 {
  "user": "rqph_",
  "source": "letterboxd",
- "updated": "2026-12-19T10:04:53.456Z",
+ "updated": "2026-12-20T10:10:26.757Z",
  "films": [
   {
    "slug": "che-part-two",
@@ -1135,10 +1135,6 @@
      "free": false
     },
     {
-     "n": "MUBI (via Prime)",
-     "free": false
-    },
-    {
      "n": "INA  madelen (via Prime)",
      "free": false
     },
@@ -1207,7 +1203,7 @@
    "id": 895,
    "fr": "Andreï Roublev",
    "poster": "/uXbnzMTuJIHHoBUQ6GqLGmlgvys.jpg",
-   "link": "",
+   "link": "https://www.themoviedb.org/movie/895-andrey-rublyov/watch?locale=FR",
    "svc": [],
    "rank": 74
   },
@@ -3772,7 +3768,12 @@
    "fr": "Le Salaire de la peur",
    "poster": "/3cPnJ2yNdE2eD5IyeaUJUswugxP.jpg",
    "link": "https://www.themoviedb.org/movie/204-le-salaire-de-la-peur/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "Molotov TV",
+     "free": false
+    }
+   ],
    "rank": 219
   },
   {
@@ -4308,7 +4309,7 @@
    "link": "https://www.themoviedb.org/movie/75066-le-president/watch?locale=FR",
    "svc": [
     {
-     "n": "Molotov TV",
+     "n": "Cine+ OCS (via Prime)",
      "free": false
     },
     {
@@ -7518,6 +7519,14 @@
    "svc": [
     {
      "n": "Molotov TV",
+     "free": false
+    },
+    {
+     "n": "Max",
+     "free": false
+    },
+    {
+     "n": "Max (via Prime)",
      "free": false
     }
    ],
@@ -11661,10 +11670,6 @@
      "free": false
     },
     {
-     "n": "SFR Play",
-     "free": false
-    },
-    {
      "n": "Paramount+ (via Prime)",
      "free": false
     },
@@ -14046,7 +14051,20 @@
    "fr": "Mysterious Skin",
    "poster": "/qqiXCXZd893oiP9Tk5Y5FcwCnw3.jpg",
    "link": "https://www.themoviedb.org/movie/11171-mysterious-skin/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "Sooner",
+     "free": false
+    },
+    {
+     "n": "Molotov TV",
+     "free": false
+    },
+    {
+     "n": "SFR Play",
+     "free": false
+    }
+   ],
    "rank": 840
   },
   {
@@ -14314,6 +14332,10 @@
    "poster": "/zw0JOpVE5IFE8IfAm8zRX0AkB3O.jpg",
    "link": "https://www.themoviedb.org/movie/793-blue-velvet/watch?locale=FR",
    "svc": [
+    {
+     "n": "Molotov TV",
+     "free": false
+    },
     {
      "n": "MGM (via Prime)",
      "free": false
@@ -15395,10 +15417,6 @@
     {
      "n": "Prime Video",
      "free": false
-    },
-    {
-     "n": "TF1+",
-     "free": false
     }
    ],
    "rank": 912
@@ -15948,10 +15966,6 @@
    "svc": [
     {
      "n": "Sooner",
-     "free": false
-    },
-    {
-     "n": "SFR Play",
      "free": false
     }
    ],
