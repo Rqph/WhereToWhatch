@@ -1,7 +1,7 @@
 {
  "user": "rqph_",
  "source": "letterboxd",
- "updated": "2026-12-20T10:10:26.757Z",
+ "updated": "2026-12-21T11:51:32.237Z",
  "films": [
   {
    "slug": "che-part-two",
@@ -2463,6 +2463,10 @@
      "free": false
     },
     {
+     "n": "Cine+ OCS (via Prime)",
+     "free": false
+    },
+    {
      "n": "MUBI (via Prime)",
      "free": false
     }
@@ -4571,6 +4575,10 @@
    "link": "https://www.themoviedb.org/movie/29415-la-bete-humaine/watch?locale=FR",
    "svc": [
     {
+     "n": "Molotov TV",
+     "free": false
+    },
+    {
      "n": "SFR Play",
      "free": false
     }
@@ -5745,8 +5753,13 @@
    "id": 17637,
    "fr": "Tant que soufflera la tempête",
    "poster": "/fEwOdN7BP2eRfZPxsruAS4z1FqE.jpg",
-   "link": "",
-   "svc": [],
+   "link": "https://www.themoviedb.org/movie/17637-untamed/watch?locale=FR",
+   "svc": [
+    {
+     "n": "Disney+",
+     "free": false
+    }
+   ],
    "rank": 343
   },
   {
@@ -7489,8 +7502,13 @@
    "id": 69784,
    "fr": "La flibustière des Antilles",
    "poster": "/8SfoLpQBUo5G7sqduMOxsbCZgyP.jpg",
-   "link": "",
-   "svc": [],
+   "link": "https://www.themoviedb.org/movie/69784-anne-of-the-indies/watch?locale=FR",
+   "svc": [
+    {
+     "n": "Disney+",
+     "free": false
+    }
+   ],
    "rank": 455
   },
   {
@@ -7966,8 +7984,13 @@
    "id": 32560,
    "fr": "Rio Conchos",
    "poster": "/becKk2SAvZMEz7IAaxy0hCVIhfO.jpg",
-   "link": "",
-   "svc": [],
+   "link": "https://www.themoviedb.org/movie/32560-rio-conchos/watch?locale=FR",
+   "svc": [
+    {
+     "n": "Disney+",
+     "free": false
+    }
+   ],
    "rank": 485
   },
   {
@@ -8407,8 +8430,13 @@
    "id": 43804,
    "fr": "Les Pionniers de la Western Union",
    "poster": "/trU17C3q0AJStw2OfZYZTqXHu4F.jpg",
-   "link": "",
-   "svc": [],
+   "link": "https://www.themoviedb.org/movie/43804-western-union/watch?locale=FR",
+   "svc": [
+    {
+     "n": "Disney+",
+     "free": false
+    }
+   ],
    "rank": 516
   },
   {
@@ -8522,7 +8550,12 @@
    "fr": "Les Cowboys",
    "poster": "/wwp69bv15I11m0LbHANRS2Paag4.jpg",
    "link": "https://www.themoviedb.org/movie/336811-les-cowboys/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "Netflix",
+     "free": false
+    }
+   ],
    "rank": 523
   },
   {
@@ -11089,8 +11122,13 @@
    "id": 43380,
    "fr": "L'Attaque de la malle-poste",
    "poster": "/2QLG07Hj09OyeIvKqXesWtDG4wq.jpg",
-   "link": "",
-   "svc": [],
+   "link": "https://www.themoviedb.org/movie/43380-rawhide/watch?locale=FR",
+   "svc": [
+    {
+     "n": "Disney+",
+     "free": false
+    }
+   ],
    "rank": 677
   },
   {
@@ -13756,10 +13794,6 @@
    "link": "https://www.themoviedb.org/movie/10795-ne-le-dis-a-personne/watch?locale=FR",
    "svc": [
     {
-     "n": "Molotov TV",
-     "free": false
-    },
-    {
      "n": "M6+",
      "free": true
     }
@@ -14807,6 +14841,10 @@
     },
     {
      "n": "Canal+",
+     "free": false
+    },
+    {
+     "n": "Molotov TV",
      "free": false
     }
    ],
@@ -16367,7 +16405,12 @@
    "fr": "Il était une fois en Amérique",
    "poster": "/qfuO1yue5bQnocFiOUM07dwLdmo.jpg",
    "link": "https://www.themoviedb.org/movie/311-once-upon-a-time-in-america/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "Canal+",
+     "free": false
+    }
+   ],
    "rank": 960
   },
   {
