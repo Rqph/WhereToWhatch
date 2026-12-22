@@ -1,7 +1,7 @@
 {
  "user": "rqph_",
  "source": "letterboxd",
- "updated": "2026-12-21T11:51:32.237Z",
+ "updated": "2026-12-22T11:39:46.165Z",
  "films": [
   {
    "slug": "che-part-two",
@@ -1425,7 +1425,7 @@
    "found": true,
    "id": 20345,
    "fr": "L'Oiseau au plumage de cristal",
-   "poster": "/2J3wotqxTPgMqO8WACkCE9c9iTP.jpg",
+   "poster": "/pu2WIKMxelOoK9mjxltL79YMFUK.jpg",
    "link": "",
    "svc": [],
    "rank": 88
@@ -8302,7 +8302,7 @@
    "found": true,
    "id": 8461,
    "fr": "Funny Games U.S.",
-   "poster": "/nWd7wpRM40YEG1C4PuyCIT2SiEa.jpg",
+   "poster": "/7fIVQJRhVEI687GGedJ47WMSnr0.jpg",
    "link": "https://www.themoviedb.org/movie/8461-funny-games/watch?locale=FR",
    "svc": [],
    "rank": 507
@@ -10769,7 +10769,12 @@
    "fr": "À l'abordage !",
    "poster": "/sTarqCoBieP0twPAsl1aD4Vv4lH.jpg",
    "link": "https://www.themoviedb.org/movie/665753-a-l-abordage/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "Molotov TV",
+     "free": false
+    }
+   ],
    "rank": 657
   },
   {
@@ -13879,6 +13884,10 @@
     {
      "n": "Canal+",
      "free": false
+    },
+    {
+     "n": "Molotov TV",
+     "free": false
     }
    ],
    "rank": 827
@@ -14337,16 +14346,8 @@
    "link": "https://www.themoviedb.org/movie/192-the-name-of-the-rose/watch?locale=FR",
    "svc": [
     {
-     "n": "TF1+",
-     "free": false
-    },
-    {
      "n": "SFR Play",
      "free": false
-    },
-    {
-     "n": "Arte",
-     "free": true
     },
     {
      "n": "Molotov TV",
@@ -15449,10 +15450,6 @@
    "link": "https://www.themoviedb.org/movie/49051-the-hobbit-an-unexpected-journey/watch?locale=FR",
    "svc": [
     {
-     "n": "Netflix",
-     "free": false
-    },
-    {
      "n": "Prime Video",
      "free": false
     }
@@ -16004,6 +16001,10 @@
    "svc": [
     {
      "n": "Sooner",
+     "free": false
+    },
+    {
+     "n": "MUBI (via Prime)",
      "free": false
     }
    ],
