@@ -1,7 +1,7 @@
 {
  "user": "rqph_",
  "source": "letterboxd",
- "updated": "2026-12-23T11:30:29.810Z",
+ "updated": "2026-12-24T11:30:21.780Z",
  "films": [
   {
    "slug": "che-part-two",
@@ -133,10 +133,6 @@
     },
     {
      "n": "Plex",
-     "free": true
-    },
-    {
-     "n": "Filmzie",
      "free": true
     }
    ],
@@ -4005,7 +4001,7 @@
    "found": true,
    "id": 4105,
    "fr": "Black Rain",
-   "poster": "/qNtzC4qQBoSVf81lNZ5xDkNMCqL.jpg",
+   "poster": "/lD6O5ua56q0ZBpnxk7kNtVRXvGA.jpg",
    "link": "https://www.themoviedb.org/movie/4105-black-rain/watch?locale=FR",
    "svc": [
     {
@@ -4386,6 +4382,10 @@
    "poster": "/jyQ7eEaDCWd0IgqwLh6G1DRbu8N.jpg",
    "link": "https://www.themoviedb.org/movie/12504-le-marginal/watch?locale=FR",
    "svc": [
+    {
+     "n": "Canal+",
+     "free": false
+    },
     {
      "n": "Molotov TV",
      "free": false
@@ -14845,10 +14845,6 @@
      "free": false
     },
     {
-     "n": "Canal+",
-     "free": false
-    },
-    {
      "n": "Molotov TV",
      "free": false
     }
@@ -14976,7 +14972,7 @@
    "found": true,
    "id": 10747,
    "fr": "Josey Wales : hors-la-loi",
-   "poster": "/1IsWR2MXnvzJ2LtjXoOqS2NuZl4.jpg",
+   "poster": "/9PUsPVrBKuZNaQJLmVgr206bjIv.jpg",
    "link": "https://www.themoviedb.org/movie/10747-the-outlaw-josey-wales/watch?locale=FR",
    "svc": [],
    "rank": 887
@@ -16137,10 +16133,6 @@
     {
      "n": "Prime Video",
      "free": false
-    },
-    {
-     "n": "Molotov TV",
-     "free": false
     }
    ],
    "rank": 947
@@ -16482,7 +16474,7 @@
    "found": true,
    "id": 424,
    "fr": "La Liste de Schindler",
-   "poster": "/fLRbv1fGQD0OCPWkFy7PI2sESLj.jpg",
+   "poster": "/66G7TsexMk5imkkmWnxGfZlVgdN.jpg",
    "link": "https://www.themoviedb.org/movie/424-schindler-s-list/watch?locale=FR",
    "svc": [],
    "rank": 964
