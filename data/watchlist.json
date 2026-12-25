@@ -1,7 +1,7 @@
 {
  "user": "rqph_",
  "source": "letterboxd",
- "updated": "2026-12-24T11:30:21.780Z",
+ "updated": "2026-12-25T11:32:26.024Z",
  "films": [
   {
    "slug": "che-part-two",
@@ -133,6 +133,10 @@
     },
     {
      "n": "Plex",
+     "free": true
+    },
+    {
+     "n": "Filmzie",
      "free": true
     }
    ],
@@ -387,8 +391,13 @@
    "id": 199391,
    "fr": "De l'amour",
    "poster": "/5YbL6BedxutkJC3fJBmEVsNnVgH.jpg",
-   "link": "",
-   "svc": [],
+   "link": "https://www.themoviedb.org/movie/199391-de-l-amour/watch?locale=FR",
+   "svc": [
+    {
+     "n": "TF1+",
+     "free": false
+    }
+   ],
    "rank": 25
   },
   {
@@ -736,7 +745,7 @@
    "found": true,
    "id": 44018,
    "fr": "Sans toit ni loi",
-   "poster": "/ryS8cvSPX5dXmyE64dDXbQ8JFns.jpg",
+   "poster": "/kan2utPIIDUstCiEyAdXa5okXSO.jpg",
    "link": "https://www.themoviedb.org/movie/44018-sans-toit-ni-loi/watch?locale=FR",
    "svc": [
     {
@@ -3288,6 +3297,14 @@
    "svc": [
     {
      "n": "Molotov TV",
+     "free": false
+    },
+    {
+     "n": "Cine+ OCS (via Prime)",
+     "free": false
+    },
+    {
+     "n": "SFR Play",
      "free": false
     }
    ],
@@ -10198,7 +10215,7 @@
    "found": true,
    "id": 18573,
    "fr": "L'Homme au masque de cire",
-   "poster": "/rZq3o6NYWF6K2KrmpaZ1bcMU1yf.jpg",
+   "poster": "/5otK2mxBCrp2kuaeQkBmak8R74H.jpg",
    "link": "https://www.themoviedb.org/movie/18573-house-of-wax/watch?locale=FR",
    "svc": [],
    "rank": 621
@@ -11316,6 +11333,18 @@
    "poster": "/fgm5rEp2kTyyKAwCf744NuPPJyr.jpg",
    "link": "https://www.themoviedb.org/movie/3683-flags-of-our-fathers/watch?locale=FR",
    "svc": [
+    {
+     "n": "Canal+",
+     "free": false
+    },
+    {
+     "n": "Molotov TV",
+     "free": false
+    },
+    {
+     "n": "SFR Play",
+     "free": false
+    },
     {
      "n": "Max",
      "free": false
@@ -14051,10 +14080,15 @@
    "uri": "https://letterboxd.com/film/a-perfect-world/",
    "found": true,
    "id": 9559,
-   "fr": "Un Monde parfait",
+   "fr": "Un Monde Parfait",
    "poster": "/w4nWADc0RPllaxe2s3mNH5b1GHW.jpg",
    "link": "https://www.themoviedb.org/movie/9559-a-perfect-world/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "Molotov TV",
+     "free": true
+    }
+   ],
    "rank": 837
   },
   {
@@ -14590,6 +14624,10 @@
     {
      "n": "Cine+ OCS (via Prime)",
      "free": false
+    },
+    {
+     "n": "SFR Play",
+     "free": false
     }
    ],
    "rank": 868
@@ -14633,10 +14671,6 @@
     },
     {
      "n": "Max (via Prime)",
-     "free": false
-    },
-    {
-     "n": "LaCinetek (via Prime)",
      "free": false
     }
    ],
@@ -14974,7 +15008,12 @@
    "fr": "Josey Wales : hors-la-loi",
    "poster": "/9PUsPVrBKuZNaQJLmVgr206bjIv.jpg",
    "link": "https://www.themoviedb.org/movie/10747-the-outlaw-josey-wales/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "Molotov TV",
+     "free": true
+    }
+   ],
    "rank": 887
   },
   {
@@ -15350,6 +15389,10 @@
     },
     {
      "n": "Cine+ OCS (via Prime)",
+     "free": false
+    },
+    {
+     "n": "SFR Play",
      "free": false
     }
    ],
