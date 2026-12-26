@@ -1,7 +1,7 @@
 {
  "user": "rqph_",
  "source": "letterboxd",
- "updated": "2026-12-25T11:32:26.024Z",
+ "updated": "2026-12-26T11:00:02.360Z",
  "films": [
   {
    "slug": "che-part-two",
@@ -1221,7 +1221,7 @@
    "id": 593,
    "fr": "Solaris",
    "poster": "/h1nMhiN2oWYJulYBrWUobUt3y6z.jpg",
-   "link": "",
+   "link": "https://www.themoviedb.org/movie/593-solyaris/watch?locale=FR",
    "svc": [],
    "rank": 75
   },
@@ -7888,7 +7888,20 @@
    "fr": "Minuit dans le jardin du bien et du mal",
    "poster": "/5qmc4C6uaxs7tS0LOhDGJcZnnNC.jpg",
    "link": "https://www.themoviedb.org/movie/8197-midnight-in-the-garden-of-good-and-evil/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "Canal+",
+     "free": false
+    },
+    {
+     "n": "Molotov TV",
+     "free": false
+    },
+    {
+     "n": "SFR Play",
+     "free": false
+    }
+   ],
    "rank": 477
   },
   {
@@ -11024,7 +11037,20 @@
    "fr": "Bird",
    "poster": "/lO2VPN5eGiJVoOmFb60NuXGP3mW.jpg",
    "link": "https://www.themoviedb.org/movie/24679-bird/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "Canal+",
+     "free": false
+    },
+    {
+     "n": "Molotov TV",
+     "free": false
+    },
+    {
+     "n": "Cine+ OCS (via Prime)",
+     "free": false
+    }
+   ],
    "rank": 670
   },
   {
@@ -12438,12 +12464,7 @@
    "fr": "Elvis",
    "poster": "/cRFWtZIyPing73YhMrsp3W1uBO4.jpg",
    "link": "https://www.themoviedb.org/movie/614934-elvis/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Molotov TV",
-     "free": true
-    }
-   ],
+   "svc": [],
    "rank": 746
   },
   {
@@ -12978,6 +12999,10 @@
    "link": "https://www.themoviedb.org/movie/11901-high-plains-drifter/watch?locale=FR",
    "svc": [
     {
+     "n": "Canal+",
+     "free": false
+    },
+    {
      "n": "Molotov TV",
      "free": false
     },
@@ -13371,10 +13396,6 @@
     },
     {
      "n": "Canal+",
-     "free": false
-    },
-    {
-     "n": "Molotov TV",
      "free": false
     },
     {
@@ -14018,7 +14039,20 @@
    "fr": "Sur la route de Madison",
    "poster": "/tSqlgE0vUG896MiK9YHBPe0buNO.jpg",
    "link": "https://www.themoviedb.org/movie/688-the-bridges-of-madison-county/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "SFR Play",
+     "free": false
+    },
+    {
+     "n": "france.tv (via Prime)",
+     "free": false
+    },
+    {
+     "n": "Molotov TV",
+     "free": true
+    }
+   ],
    "rank": 832
   },
   {
@@ -15278,6 +15312,22 @@
    "poster": "/d7RAJXEp09nxEn0rriDgfkgLDDw.jpg",
    "link": "https://www.themoviedb.org/movie/1251-letters-from-iwo-jima/watch?locale=FR",
    "svc": [
+    {
+     "n": "Canal+",
+     "free": false
+    },
+    {
+     "n": "Molotov TV",
+     "free": false
+    },
+    {
+     "n": "Cine+ OCS (via Prime)",
+     "free": false
+    },
+    {
+     "n": "SFR Play",
+     "free": false
+    },
     {
      "n": "Max",
      "free": false
