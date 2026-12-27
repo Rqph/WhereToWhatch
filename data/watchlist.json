@@ -1,7 +1,7 @@
 {
  "user": "rqph_",
  "source": "letterboxd",
- "updated": "2026-12-26T11:00:02.360Z",
+ "updated": "2026-12-27T11:11:18.254Z",
  "films": [
   {
    "slug": "che-part-two",
@@ -551,7 +551,7 @@
    "uri": "https://letterboxd.com/film/the-beloved-2026/",
    "found": true,
    "id": 1074074,
-   "fr": "L'Être Aimé",
+   "fr": "L'Être aimé",
    "poster": "/8rm11gZnmFz1E8A5RjW90jFCWk1.jpg",
    "link": "https://www.themoviedb.org/movie/1074074-el-ser-querido/watch?locale=FR",
    "svc": [
@@ -813,10 +813,6 @@
    "poster": "/iQPk7jK26RrwYgnAYq5l2Ha3iPc.jpg",
    "link": "https://www.themoviedb.org/movie/1628-jules-et-jim/watch?locale=FR",
    "svc": [
-    {
-     "n": "MUBI",
-     "free": false
-    },
     {
      "n": "MUBI (via Prime)",
      "free": false
@@ -3818,6 +3814,14 @@
    "link": "https://www.themoviedb.org/movie/648-la-belle-et-la-bete/watch?locale=FR",
    "svc": [
     {
+     "n": "TF1+",
+     "free": false
+    },
+    {
+     "n": "Arte",
+     "free": true
+    },
+    {
      "n": "Molotov TV",
      "free": true
     }
@@ -4926,7 +4930,12 @@
    "fr": "Cry Macho",
    "poster": "/mfqkjt58OxH683PF9J2Klf5IURY.jpg",
    "link": "https://www.themoviedb.org/movie/749274-cry-macho/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "TF1+",
+     "free": false
+    }
+   ],
    "rank": 282
   },
   {
@@ -4994,7 +5003,7 @@
    "found": true,
    "id": 128048,
    "fr": "La Belle Espionne",
-   "poster": "/kegu3GsUvsVVFp91VUEZ2ClIaHW.jpg",
+   "poster": "/fZuv0h5tz6sUA2cVuvrxWnstQT6.jpg",
    "link": "",
    "svc": [],
    "rank": 287
@@ -6083,12 +6092,7 @@
    "fr": "Insomnia",
    "poster": "/eJ49J6QXrTJryC61p43NTAULms.jpg",
    "link": "https://www.themoviedb.org/movie/320-insomnia/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Netflix",
-     "free": false
-    }
-   ],
+   "svc": [],
    "rank": 363
   },
   {
@@ -7895,6 +7899,10 @@
     },
     {
      "n": "Molotov TV",
+     "free": false
+    },
+    {
+     "n": "Cine+ OCS (via Prime)",
      "free": false
     },
     {
@@ -10622,6 +10630,10 @@
     {
      "n": "Prime Video",
      "free": false
+    },
+    {
+     "n": "Molotov TV",
+     "free": false
     }
    ],
    "rank": 646
@@ -11782,10 +11794,6 @@
     },
     {
      "n": "Arte",
-     "free": true
-    },
-    {
-     "n": "Molotov TV",
      "free": true
     }
    ],
@@ -13399,6 +13407,10 @@
      "free": false
     },
     {
+     "n": "Cine+ OCS (via Prime)",
+     "free": false
+    },
+    {
      "n": "SFR Play",
      "free": false
     },
@@ -14047,10 +14059,6 @@
     {
      "n": "france.tv (via Prime)",
      "free": false
-    },
-    {
-     "n": "Molotov TV",
-     "free": true
     }
    ],
    "rank": 832
@@ -16243,10 +16251,6 @@
    "svc": [
     {
      "n": "Max",
-     "free": false
-    },
-    {
-     "n": "LaCinetek",
      "free": false
     },
     {
