@@ -1,7 +1,7 @@
 {
  "user": "rqph_",
  "source": "letterboxd",
- "updated": "2026-12-27T11:11:18.254Z",
+ "updated": "2026-12-28T13:09:15.510Z",
  "films": [
   {
    "slug": "che-part-two",
@@ -812,12 +812,7 @@
    "fr": "Jules et Jim",
    "poster": "/iQPk7jK26RrwYgnAYq5l2Ha3iPc.jpg",
    "link": "https://www.themoviedb.org/movie/1628-jules-et-jim/watch?locale=FR",
-   "svc": [
-    {
-     "n": "MUBI (via Prime)",
-     "free": false
-    }
-   ],
+   "svc": [],
    "rank": 51
   },
   {
@@ -1427,8 +1422,13 @@
    "id": 20345,
    "fr": "L'Oiseau au plumage de cristal",
    "poster": "/pu2WIKMxelOoK9mjxltL79YMFUK.jpg",
-   "link": "",
-   "svc": [],
+   "link": "https://www.themoviedb.org/movie/20345-l-uccello-dalle-piume-di-cristallo/watch?locale=FR",
+   "svc": [
+    {
+     "n": "Molotov TV",
+     "free": false
+    }
+   ],
    "rank": 88
   },
   {
@@ -1749,7 +1749,7 @@
    "found": true,
    "id": 902,
    "fr": "La Cité des enfants perdus",
-   "poster": "/9hXbsM3Of273RwXkQp74mVD0Gcm.jpg",
+   "poster": "/8nNRpghY2bSpIGRStWP0ldA6GBl.jpg",
    "link": "https://www.themoviedb.org/movie/902-la-cite-des-enfants-perdus/watch?locale=FR",
    "svc": [
     {
@@ -1801,7 +1801,7 @@
    "found": true,
    "id": 14784,
    "fr": "The Fall",
-   "poster": "/ez7xavvDr5yDz4sSvI55xDp0BoU.jpg",
+   "poster": "/g3RKh7Gp2lDUnXQ0ZXq7xpdwA9e.jpg",
    "link": "https://www.themoviedb.org/movie/14784-the-fall/watch?locale=FR",
    "svc": [
     {
@@ -3815,6 +3815,10 @@
    "svc": [
     {
      "n": "TF1+",
+     "free": false
+    },
+    {
+     "n": "SFR Play",
      "free": false
     },
     {
@@ -6092,7 +6096,12 @@
    "fr": "Insomnia",
    "poster": "/eJ49J6QXrTJryC61p43NTAULms.jpg",
    "link": "https://www.themoviedb.org/movie/320-insomnia/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "Molotov TV",
+     "free": false
+    }
+   ],
    "rank": 363
   },
   {
@@ -8685,7 +8694,12 @@
    "fr": "Christine",
    "poster": "/hsAlSfDFmxNlNa88CeRzlwYeCrA.jpg",
    "link": "https://www.themoviedb.org/movie/8769-christine/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "Molotov TV",
+     "free": false
+    }
+   ],
    "rank": 529
   },
   {
@@ -12417,7 +12431,12 @@
    "fr": "Les Nuits de Mashhad",
    "poster": "/8Y2bkjsmFzqdqC7QgjC5u8wJpOE.jpg",
    "link": "https://www.themoviedb.org/movie/889699-nkbwt-mqds/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "Molotov TV",
+     "free": true
+    }
+   ],
    "rank": 744
   },
   {
