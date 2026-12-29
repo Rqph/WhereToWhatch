@@ -1,7 +1,7 @@
 {
  "user": "rqph_",
  "source": "letterboxd",
- "updated": "2026-12-28T13:09:15.510Z",
+ "updated": "2026-12-29T12:34:55.247Z",
  "films": [
   {
    "slug": "che-part-two",
@@ -1422,13 +1422,8 @@
    "id": 20345,
    "fr": "L'Oiseau au plumage de cristal",
    "poster": "/pu2WIKMxelOoK9mjxltL79YMFUK.jpg",
-   "link": "https://www.themoviedb.org/movie/20345-l-uccello-dalle-piume-di-cristallo/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Molotov TV",
-     "free": false
-    }
-   ],
+   "link": "",
+   "svc": [],
    "rank": 88
   },
   {
@@ -4936,6 +4931,10 @@
    "link": "https://www.themoviedb.org/movie/749274-cry-macho/watch?locale=FR",
    "svc": [
     {
+     "n": "Netflix",
+     "free": false
+    },
+    {
      "n": "TF1+",
      "free": false
     }
@@ -6460,10 +6459,6 @@
    "poster": "/yHTPIpDydusmahilkR6MV4YxzgR.jpg",
    "link": "https://www.themoviedb.org/movie/81005-jack-the-giant-slayer/watch?locale=FR",
    "svc": [
-    {
-     "n": "Netflix",
-     "free": false
-    },
     {
      "n": "Max",
      "free": false
@@ -9404,10 +9399,6 @@
     {
      "n": "Molotov TV",
      "free": false
-    },
-    {
-     "n": "Cine+ OCS (via Prime)",
-     "free": false
     }
    ],
    "rank": 571
@@ -10949,7 +10940,12 @@
    "fr": "Rusty James",
    "poster": "/sxFDIQGSMfF3QLQoMMfSb1OpquG.jpg",
    "link": "https://www.themoviedb.org/movie/232-rumble-fish/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "Molotov TV",
+     "free": false
+    }
+   ],
    "rank": 663
   },
   {
@@ -12431,12 +12427,7 @@
    "fr": "Les Nuits de Mashhad",
    "poster": "/8Y2bkjsmFzqdqC7QgjC5u8wJpOE.jpg",
    "link": "https://www.themoviedb.org/movie/889699-nkbwt-mqds/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Molotov TV",
-     "free": true
-    }
-   ],
+   "svc": [],
    "rank": 744
   },
   {
