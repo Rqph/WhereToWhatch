@@ -1,7 +1,7 @@
 {
  "user": "rqph_",
  "source": "letterboxd",
- "updated": "2026-12-29T12:34:55.247Z",
+ "updated": "2026-12-30T11:54:38.933Z",
  "films": [
   {
    "slug": "che-part-two",
@@ -2145,7 +2145,7 @@
    "found": true,
    "id": 1248832,
    "fr": "Digger",
-   "poster": "/gPCCGMQCrrMNM3mR3vqIdbdJxJ5.jpg",
+   "poster": "/zjF6xIjcJbxQUwjOreTYW6pwRuF.jpg",
    "link": "",
    "svc": [],
    "rank": 134
@@ -2248,7 +2248,12 @@
    "fr": "Lola",
    "poster": "/cdHH3cn00f9pAxR9pFS4B0zsFLA.jpg",
    "link": "https://www.themoviedb.org/movie/40641-lola/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "LaCinetek",
+     "free": false
+    }
+   ],
    "rank": 141
   },
   {
@@ -6095,12 +6100,7 @@
    "fr": "Insomnia",
    "poster": "/eJ49J6QXrTJryC61p43NTAULms.jpg",
    "link": "https://www.themoviedb.org/movie/320-insomnia/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Molotov TV",
-     "free": false
-    }
-   ],
+   "svc": [],
    "rank": 363
   },
   {
@@ -8427,6 +8427,14 @@
    "link": "https://www.themoviedb.org/movie/29244-3-godfathers/watch?locale=FR",
    "svc": [
     {
+     "n": "SFR Play",
+     "free": false
+    },
+    {
+     "n": "france.tv (via Prime)",
+     "free": false
+    },
+    {
      "n": "Molotov TV",
      "free": true
     }
@@ -8689,12 +8697,7 @@
    "fr": "Christine",
    "poster": "/hsAlSfDFmxNlNa88CeRzlwYeCrA.jpg",
    "link": "https://www.themoviedb.org/movie/8769-christine/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Molotov TV",
-     "free": false
-    }
-   ],
+   "svc": [],
    "rank": 529
   },
   {
@@ -10940,12 +10943,7 @@
    "fr": "Rusty James",
    "poster": "/sxFDIQGSMfF3QLQoMMfSb1OpquG.jpg",
    "link": "https://www.themoviedb.org/movie/232-rumble-fish/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Molotov TV",
-     "free": false
-    }
-   ],
+   "svc": [],
    "rank": 663
   },
   {
@@ -12322,12 +12320,7 @@
    "fr": "L'Homme de la plaine",
    "poster": "/hiP8oW76BV6Jx9wlI8H6GgPAxfh.jpg",
    "link": "https://www.themoviedb.org/movie/18264-the-man-from-laramie/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Molotov TV",
-     "free": true
-    }
-   ],
+   "svc": [],
    "rank": 737
   },
   {
@@ -13018,14 +13011,6 @@
    "svc": [
     {
      "n": "Canal+",
-     "free": false
-    },
-    {
-     "n": "Molotov TV",
-     "free": false
-    },
-    {
-     "n": "Cine+ OCS (via Prime)",
      "free": false
     }
    ],
@@ -15510,10 +15495,6 @@
    "svc": [
     {
      "n": "Prime Video",
-     "free": false
-    },
-    {
-     "n": "Molotov TV",
      "free": false
     },
     {
