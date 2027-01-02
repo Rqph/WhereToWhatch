@@ -1,7 +1,7 @@
 {
  "user": "rqph_",
  "source": "letterboxd",
- "updated": "2027-01-01T12:51:11.554Z",
+ "updated": "2027-01-02T11:30:54.763Z",
  "films": [
   {
    "slug": "che-part-two",
@@ -564,7 +564,7 @@
    "uri": "https://letterboxd.com/film/cantona/",
    "found": true,
    "id": 1666705,
-   "fr": "Cantona",
+   "fr": "Cantona: Flower of Evil",
    "poster": "/cKAMMOqso5FGGNsugh5mLPjBsxM.jpg",
    "link": "",
    "svc": [],
@@ -2022,7 +2022,12 @@
    "fr": "Le Maître Chinois",
    "poster": "/uj0dOF5PMuw2L8KRiMNEVaDJl2K.jpg",
    "link": "https://www.themoviedb.org/movie/11230-zui-quan/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "Sony Pictures Core (via Prime)",
+     "free": false
+    }
+   ],
    "rank": 126
   },
   {
@@ -2851,10 +2856,6 @@
     {
      "n": "Molotov TV",
      "free": false
-    },
-    {
-     "n": "SFR Play",
-     "free": false
     }
    ],
    "rank": 174
@@ -3423,10 +3424,6 @@
    "link": "https://www.themoviedb.org/movie/141-donnie-darko/watch?locale=FR",
    "svc": [
     {
-     "n": "Prime Video",
-     "free": false
-    },
-    {
      "n": "Canal+",
      "free": false
     },
@@ -3760,16 +3757,8 @@
    "link": "https://www.themoviedb.org/movie/648-la-belle-et-la-bete/watch?locale=FR",
    "svc": [
     {
-     "n": "TF1+",
-     "free": false
-    },
-    {
      "n": "SFR Play",
      "free": false
-    },
-    {
-     "n": "Arte",
-     "free": true
     },
     {
      "n": "Molotov TV",
@@ -3788,12 +3777,7 @@
    "fr": "L'Homme de Dieu",
    "poster": "/xhPlw8ptnn0KCCEbDriCfEprdp8.jpg",
    "link": "https://www.themoviedb.org/movie/733209-man-of-god/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Prime Video",
-     "free": false
-    }
-   ],
+   "svc": [],
    "rank": 221
   },
   {
@@ -6013,13 +5997,8 @@
    "id": 95060,
    "fr": "Fort Massacre",
    "poster": "/wyYL2TU8vMmEAWLrc6goInZ2lv5.jpg",
-   "link": "https://www.themoviedb.org/movie/95060-fort-massacre/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Prime Video",
-     "free": false
-    }
-   ],
+   "link": "",
+   "svc": [],
    "rank": 360
   },
   {
@@ -6140,13 +6119,8 @@
    "id": 31397,
    "fr": "L'Aventure fantastique",
    "poster": "/dTonC1wYMfdvbV82y0RHdVFO6ak.jpg",
-   "link": "https://www.themoviedb.org/movie/31397-alien-from-l-a/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Prime Video",
-     "free": false
-    }
-   ],
+   "link": "",
+   "svc": [],
    "rank": 367
   },
   {
@@ -7774,13 +7748,8 @@
    "id": 72002,
    "fr": "La rafale de la dernière chance",
    "poster": "/rQ1z7JVnD80sL9oVnGa0oD0VJnu.jpg",
-   "link": "https://www.themoviedb.org/movie/72002-the-last-mile/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Prime Video",
-     "free": false
-    }
-   ],
+   "link": "",
+   "svc": [],
    "rank": 473
   },
   {
@@ -8347,13 +8316,8 @@
    "id": 26758,
    "fr": "L'Homme au fusil",
    "poster": "/7TGkYw34TgkDl7IwFJlXsxE6Hwp.jpg",
-   "link": "https://www.themoviedb.org/movie/26758-man-with-the-gun/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Prime Video",
-     "free": false
-    }
-   ],
+   "link": "",
+   "svc": [],
    "rank": 510
   },
   {
@@ -9222,13 +9186,8 @@
    "id": 48155,
    "fr": "Le Grand Couteau",
    "poster": "/pCij1oYi0hGnWcn4yr9mNJAzB6C.jpg",
-   "link": "https://www.themoviedb.org/movie/48155-the-big-knife/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Prime Video",
-     "free": false
-    }
-   ],
+   "link": "",
+   "svc": [],
    "rank": 563
   },
   {
@@ -10678,13 +10637,8 @@
    "id": 23847,
    "fr": "Meurtres dans la 110e rue",
    "poster": "/4pNe0rWStRrjcIUfvIRxkwsvYqe.jpg",
-   "link": "https://www.themoviedb.org/movie/23847-across-110th-street/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Prime Video",
-     "free": false
-    }
-   ],
+   "link": "",
+   "svc": [],
    "rank": 650
   },
   {
@@ -10696,13 +10650,8 @@
    "id": 32075,
    "fr": "Une saison blanche et sèche",
    "poster": "/wLZFF3hxRFnLRPwajNPEZR22gP0.jpg",
-   "link": "https://www.themoviedb.org/movie/32075-a-dry-white-season/watch?locale=FR",
-   "svc": [
-    {
-     "n": "MGM (via Prime)",
-     "free": false
-    }
-   ],
+   "link": "",
+   "svc": [],
    "rank": 651
   },
   {
@@ -11789,7 +11738,7 @@
    "link": "https://www.themoviedb.org/movie/11536-the-misfits/watch?locale=FR",
    "svc": [
     {
-     "n": "Prime Video",
+     "n": "MGM (via Prime)",
      "free": false
     },
     {
@@ -12183,7 +12132,7 @@
    "link": "https://www.themoviedb.org/movie/10339-moby-dick/watch?locale=FR",
    "svc": [
     {
-     "n": "Prime Video",
+     "n": "MGM (via Prime)",
      "free": false
     }
    ],
@@ -12229,7 +12178,20 @@
    "fr": "The Crying Game",
    "poster": "/dMLALrM6yFU1dYb9UsrBCvIA8W0.jpg",
    "link": "https://www.themoviedb.org/movie/11386-the-crying-game/watch?locale=FR",
-   "svc": [],
+   "svc": [
+    {
+     "n": "Canal+",
+     "free": false
+    },
+    {
+     "n": "Cine+ OCS (via Prime)",
+     "free": false
+    },
+    {
+     "n": "SFR Play",
+     "free": false
+    }
+   ],
    "rank": 733
   },
   {
@@ -12965,12 +12927,7 @@
    "fr": "L'Homme des hautes plaines",
    "poster": "/mDS1HGJEFfoNbp5bX6g3J8rDBR6.jpg",
    "link": "https://www.themoviedb.org/movie/11901-high-plains-drifter/watch?locale=FR",
-   "svc": [
-    {
-     "n": "Canal+",
-     "free": false
-    }
-   ],
+   "svc": [],
    "rank": 772
   },
   {
@@ -13266,10 +13223,6 @@
    "svc": [
     {
      "n": "Netflix",
-     "free": false
-    },
-    {
-     "n": "Prime Video",
      "free": false
     },
     {
@@ -14011,10 +13964,6 @@
     {
      "n": "SFR Play",
      "free": false
-    },
-    {
-     "n": "france.tv (via Prime)",
-     "free": false
     }
    ],
    "rank": 831
@@ -14413,10 +14362,6 @@
     },
     {
      "n": "SFR Play",
-     "free": false
-    },
-    {
-     "n": "france.tv (via Prime)",
      "free": false
     }
    ],
@@ -15700,6 +15645,10 @@
      "free": false
     },
     {
+     "n": "Cine+ OCS (via Prime)",
+     "free": false
+    },
+    {
      "n": "SFR Play",
      "free": false
     }
@@ -16225,6 +16174,10 @@
    "svc": [
     {
      "n": "MUBI",
+     "free": false
+    },
+    {
+     "n": "MGM (via Prime)",
      "free": false
     },
     {
